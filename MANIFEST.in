@@ -1,0 +1,7 @@
+include LICENSE README.md SPEC.md MCP.md SECURITY.md
+recursive-include spec *.json
+recursive-include web index.html nis-engine.js nis-spec.js *.png
+recursive-include examples *.csv
+recursive-include scripts *.py
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod] .DS_Store

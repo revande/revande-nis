@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Airbnb Listing Audit (0-100 Negative Impact Score) | Revande</title>
+<meta name="description" content="Free 45-second Airbnb listing audit powered by the open-source Revande Negative Impact Score (0-100). Pinpoint pricing, conversion, calendar, photo, review, and pace leaks and see what to fix first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+
+:root{color-scheme:dark;--bg:#0B0E14;--card:#141922;--up:#181F2B;--forest:#0F2922;--gold:#C9A659;--foil:#EBD088;--foil2:#F5DF9E;--brass:#9C783A;--ink:#F3EFE6;--mute:#B6AFA0;--line:rgba(201,166,89,.2);--elev:#E09132;--crit:#D9534F;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;text-wrap:balance;font-variant-numeric:lining-nums}
+p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--foil);outline-offset:3px;border-radius:3px}[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{width:min(1184px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.rule{height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.foil{background:linear-gradient(100deg,var(--gold) 5%,var(--foil) 34%,var(--gold) 62%,var(--brass) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+.grid{background-image:linear-gradient(rgba(201,166,89,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,166,89,.03) 1px,transparent 1px);background-size:40px 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 26px;border-radius:4px;font-weight:500;line-height:1.3;text-decoration:none;text-align:center;border:1px solid rgba(201,166,89,.32);color:var(--ink);transition:border-color .25s,background .25s,color .25s}
+.btn:hover{border-color:var(--gold);background:rgba(201,166,89,.07)}
+.btn.gold{color:#0B0E14;border-color:transparent;background:linear-gradient(100deg,#C9A659,#D8B96C 38%,#EBD088 52%,#CDAA5D 68%,#BF9A4C);background-size:220% 100%;background-position:0 0;transition:background-position .7s var(--ease),box-shadow .4s}
+.btn.gold:hover{background-position:100% 0;box-shadow:0 10px 34px -14px rgba(235,208,136,.55)}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(3px)}
+.txt{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:underline;text-decoration-color:rgba(201,166,89,.4);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.txt:hover{color:var(--foil);text-decoration-color:currentColor}
+.lock{display:inline-flex;align-items:center;gap:12px;text-decoration:none;justify-self:start}
+.lock .mk{position:relative;display:block;height:52px;aspect-ratio:305/171;flex:none}
+.lock .mk>*{position:absolute;inset:0;width:100%;height:100%}
+.lock b{display:block;font:500 20px/1.2 var(--serif);letter-spacing:.025em;color:#F3EFE6}
+.lock i{display:block;font:500 10px/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C9A659;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="gf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9A659"/><stop offset=".55" stop-color="#EBD088"/><stop offset="1" stop-color="#F5DF9E"/></linearGradient></defs>
+  <symbol id="mark" viewBox="0 0 1220 684"><g fill="url(#gf)" stroke="none"><path d="M406 636 L552 132 L638 110 L460 636 Z"/><path d="M360 156 C555 82 785 28 892 78 C966 113 948 228 820 288 C730 330 620 344 550 356 L562 320 C650 302 752 276 822 224 C894 170 886 104 806 84 C702 58 518 110 360 156 Z"/><path d="M556 346 C622 350 676 410 742 486 C818 574 904 606 1022 572 C900 622 794 596 710 498 C652 430 606 376 544 374 Z"/><path d="M62 612 C230 508 395 404 548 346 L536 382 C384 438 222 526 62 612 Z"/><path class="ln" d="M132 588 L352 504 L438 512 L592 438 L740 402 L852 310 L918 338 L1002 238 L1042 256 L1106 172" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="ln" d="M180 578 C470 510 780 462 964 338 C1028 294 1072 234 1106 172" fill="none" stroke-width="7" stroke-opacity="0.72" stroke-linecap="round"/><circle cx="352" cy="504" r="14"/><circle cx="592" cy="438" r="14"/><circle cx="852" cy="310" r="16"/><circle cx="1002" cy="238" r="14"/><path d="M1106 138 L1116 164 L1146 172 L1116 180 L1106 208 L1096 180 L1068 172 L1096 164 Z"/></g></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<style>#mark .ln{stroke:#E3C47A}</style>
+
+<!-- ───────────── Landing ───────────── -->
+<div id="home">
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;height:80px;background:rgba(11,14,20,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,166,89,.1)}
+.top .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.top nav{display:flex;gap:32px}.top nav a,.top .acts>a:first-child{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.top nav a:hover,.top .acts>a:first-child:hover{color:var(--ink)}
+.top .acts{display:flex;align-items:center;gap:12px;justify-self:end}.top .acts>a:first-child{padding:10px 10px;color:var(--ink)}
+.top .btn{min-height:42px;padding:8px 17px;font-size:15px;white-space:nowrap}
+#burger{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:4px}
+#burger span{display:block;width:18px;height:1px;background:var(--gold);box-shadow:0 -6px var(--gold),0 6px var(--gold)}
+#menu{display:none}
+@media(max-width:1060px){.top .wrap{grid-template-columns:1fr auto}.top nav,.top .acts>a{display:none}#burger{display:grid}
+ #menu.open{display:grid;position:fixed;z-index:19;inset:80px 0 auto;background:#0B0E14;border-bottom:1px solid var(--line);padding:12px 20px 22px}
+ #menu a{padding:12px 0;text-decoration:none;font:500 19px/1.4 var(--serif);border-bottom:1px solid rgba(201,166,89,.1)}#menu a:last-child{border:0}}
+@media(max-width:480px){.top .lock .mk{height:42px}.top .wrap{gap:10px}.top .btn{padding:8px 13px}.lock{gap:8px}.lock i{letter-spacing:.14em}}
+@media(max-width:400px){.top .lock i{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="lock" href="https://revande.com/" aria-label="Revande, Virtuosos of Price"></a>
+  <nav aria-label="Main"><a href="#model">Methodology</a><a href="#factors">6 Factors</a><a href="https://github.com/revande/revande-nis" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <div class="acts"><a class="btn" href="https://github.com/revande/revande-nis" target="_blank" rel="noopener noreferrer">Open Source</a><button class="btn gold" data-go="start">Start Check</button><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
+</div></header>
+<nav id="menu" aria-label="Menu"><a href="#model">Methodology</a><a href="#factors">6 Factors</a><a href="https://github.com/revande/revande-nis" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+
+<main>
+<style>
+.hero{position:relative;padding:112px 0 0;background-color:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 62% at 50% 92%,rgba(15,41,34,.75),transparent 72%),radial-gradient(38% 34% at 50% 46%,rgba(201,166,89,.07),transparent 70%);pointer-events:none}
+.stage{position:relative;width:min(1220px,100% - 40px);margin-inline:auto;display:grid;justify-items:center}
+.stage>svg{position:absolute;top:0;left:0;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.say{position:relative;z-index:1;text-align:center;padding-top:9.6%;width:min(760px,68%);display:grid;justify-items:center;pointer-events:none}.say>*{pointer-events:auto}
+.say h1{font-size:clamp(38px,4.55vw,60px);margin:20px 0 20px;letter-spacing:-.005em}.say h1 span{display:block}
+.say .eyebrow{letter-spacing:.17em;font-size:13px}.say p.lead{color:var(--mute);font-size:18px;max-width:53ch}
+.cta{display:grid;justify-items:center;gap:6px;margin-top:28px}.cta .btn{min-height:56px;padding:14px 32px;font-size:17px}
+.scale{position:relative;width:min(1220px,100% - 40px);margin:4px auto 0;display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.scale b{font:500 26px/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--ink);display:block}.scale div:last-child{text-align:right}
+.note{position:relative;padding:22px 0 26px;text-align:center;color:var(--mute);font-size:14px}.note p{max-width:78ch;margin:auto}
+.hero .rule{position:relative}
+@media(max-width:1000px){.hero{padding-top:104px}.stage>svg{position:static;width:min(560px,100%)}.stage>svg text{display:none}
+ .say{width:min(680px,100%);padding-top:0;margin-top:-13%}.say h1{font-size:clamp(34px,7.4vw,52px)}.scale{display:none}}
+@media(max-width:600px){.say{margin-top:-7%}.say .eyebrow{letter-spacing:.1em}.say p.lead{font-size:17px}.cta,.cta .btn{width:100%}}
+</style>
+<section class="hero grid">
+  <div class="stage">
+    <svg id="heroDial" role="img" aria-label="A scale from 0, clean, to 100, severe negative impact"></svg>
+    <div class="say">
+      <p class="eyebrow">Open-source Airbnb diagnostic | 0-100 scale</p>
+      <h1><span>Find Out What Is Quietly</span><span class="foil">Costing Your Airbnb Bookings.</span></h1>
+      <p class="lead">Answer a few plain questions about your listing and get one Negative Impact Score. The higher the number, the more your setup is estimated to be working against you, with the fixes ranked by how much each one takes off.</p>
+      <div class="cta"><button class="btn gold" data-go="start"><span class="startLabel">Start 45-Second Focus Check</span><svg><use href="#arr"/></svg></button>
+      <button class="txt" data-go="sample">Preview Sample Scorecard</button></div>
+    </div>
+  </div>
+  <div class="scale" aria-hidden="true"><div><b>0</b>Clean</div><div><b>100</b>Severe</div></div>
+  <div class="note wrap"><p>The Revande Negative Impact Score (NIS) is Revande's independent open-source diagnostic model, not Airbnb's internal ranking algorithm.</p></div>
+  <hr class="rule">
+</section>
+
+<style>
+.sec{padding:104px 0}.head{max-width:680px;margin:0 auto 60px;text-align:center}.head h2{font-size:clamp(32px,4.2vw,48px);margin:14px 0 18px}.head p:last-child{color:var(--mute);font-size:17px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.six li{position:relative;padding:36px 32px 34px;background:linear-gradient(165deg,#151B25,#10151D 70%);border:1px solid rgba(201,166,89,.13);border-radius:4px;transition:border-color .35s}
+.six li::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border:solid var(--gold);border-width:1px 0 0 1px;border-radius:4px 0 0 0;transition:width .5s var(--ease),height .5s var(--ease)}
+.six li:hover{border-color:rgba(201,166,89,.3)}.six li:hover::before{width:64px;height:64px}
+.six .ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(201,166,89,.3);border-radius:4px}
+.six svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.six b{position:absolute;top:30px;right:28px;text-align:right;font:400 34px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold)}.six b small{display:block;font:400 13px/1.5 Inter,sans-serif;color:var(--mute)}
+.six h3{font-size:23px;margin:26px 0 10px}.six p{color:var(--mute)}
+@media(max-width:960px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.six{grid-template-columns:minmax(0,1fr);gap:16px}.six li{padding:28px 24px}.sec{padding:76px 0}.head{margin-bottom:40px}}
+</style>
+<section class="sec" id="factors"><div class="wrap">
+  <div class="head"><p class="eyebrow">What the score reads</p><h2>Six Places Bookings Leak</h2><p>Each factor carries a fixed share of the score. Pricing weighs the most because every guest sees it first.</p></div>
+  <ul class="six" id="six"></ul>
+</div></section>
+<hr class="rule">
+
+<style>
+.open{background:linear-gradient(180deg,#0B0E14,#0C1517 40%,#0B0E14)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.two h2{font-size:clamp(30px,3.7vw,44px);margin:14px 0 20px}.two .p{color:var(--mute);margin-bottom:16px}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:32px}
+.lab label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:2px}.lab output{color:var(--foil);font:500 20px/1.3 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0 0 12px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold) var(--p,50%),rgba(201,166,89,.22) var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(201,166,89,.22)}input[type=range]::-moz-range-progress{height:2px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--foil)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--foil)}
+.stackbar{display:flex;height:44px;margin:14px 0 18px;background:rgba(201,166,89,.07);border-radius:3px;overflow:hidden}.stackbar i{display:block;height:100%}
+.sb1{background:#9C783A}.sb2{background:#C9A659}.sb3{background:#F5DF9E}
+.keys li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(201,166,89,.12)}.keys i{flex:none;width:11px;height:11px;border-radius:2px;position:relative;top:1px}.keys span{flex:1;color:var(--mute)}.keys b{font-weight:600}
+.keys li:last-child span{color:var(--ink);font-weight:600}.keys li:last-child b{font:500 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--foil)}
+.src{margin-top:52px;border:1px solid var(--line);border-radius:6px;background:#0D1118}.src summary{cursor:pointer;padding:18px 24px;font-weight:500;color:var(--gold);list-style:none;display:flex;justify-content:space-between;gap:16px}.src summary::-webkit-details-marker{display:none}
+.src summary::after{content:"";width:9px;height:9px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:5px;flex:none;transition:transform .3s}.src[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.src div{padding:0 24px 24px}.src pre{margin:14px 0 0;max-height:420px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#D8D1C1}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:40px}.lab{padding:24px 20px}}
+</style>
+<section class="sec open" id="model"><div class="wrap">
+  <div class="two">
+    <div><p class="eyebrow">The model, in the open</p><h2>One Bad Factor Is Not Averaged Away</h2>
+      <p class="p">A plain average lets five healthy factors hide one that is losing you the booking. NIS leans toward the worst factor instead, then adds a little more when two linked factors are both failing.</p>
+      <p class="p">Move the two sliders. The other four factors stay at a healthy 5.</p>
+      <p class="p">If you skip a question, the score never fills in a guess. It shows the lowest and highest result your answers allow.</p></div>
+    <div class="lab">
+      <label for="d1">Pricing problem <output id="o1" for="d1"></output></label><input type="range" id="d1" min="0" max="100" value="80">
+      <label for="d2">Booking friction <output id="o2" for="d2"></output></label><input type="range" id="d2" min="0" max="100" value="75">
+      <div class="stackbar" aria-hidden="true"><i class="sb1" id="b1"></i><i class="sb2" id="b2"></i><i class="sb3" id="b3"></i></div>
+      <ul class="keys"><li><i class="sb1"></i><span>Plain weighted average</span><b id="k1"></b></li><li><i class="sb2"></i><span>Weight toward the worst factor</span><b id="k2"></b></li><li><i class="sb3"></i><span>Two linked factors failing together</span><b id="k3"></b></li><li><span>Negative Impact Score</span><b id="k4"></b></li></ul>
+    </div>
+  </div>
+  <details class="src"><summary>Read the scoring engine this page runs on</summary><div><button class="btn" id="copySrc">Copy Engine Source</button><pre id="srcCode" tabindex="0" aria-label="Scoring engine source code"></pre></div></details>
+</div></section>
+
+<style>
+.end{position:relative;text-align:center;padding:104px 0;background:radial-gradient(60% 90% at 50% 110%,rgba(15,41,34,.8),transparent)}.end h2{font-size:clamp(32px,4.4vw,50px);margin:26px auto 16px;max-width:17em}.end p{color:var(--mute);font-size:17px;max-width:56ch;margin:0 auto 32px}
+.strings{display:flex;gap:5px;justify-content:center;height:30px}.strings i{width:1px;background:var(--gold);height:18px;transform-origin:top}.strings i:nth-child(2){height:27px}.strings i:nth-child(5){height:23px}
+footer{border-top:1px solid rgba(201,166,89,.12);padding:52px 0 40px}footer .f{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center}
+footer em{font:italic 400 17px/1.4 var(--serif);color:var(--mute);display:block;margin-top:10px}footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center}footer nav a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 0}footer nav a:hover{color:var(--ink)}
+footer small{font-size:13px;color:var(--mute)}footer .disc{margin-top:36px;padding-top:24px;border-top:1px solid rgba(201,166,89,.1);color:var(--mute);font-size:13px;line-height:1.7}
+@media(max-width:860px){footer .f{grid-template-columns:minmax(0,1fr);justify-items:start}footer nav{justify-content:flex-start}}
+</style>
+<section class="end grid"><div class="wrap">
+  <div class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h2>Six Questions, and You Know Where to Start</h2><p>A healthy listing finishes in six taps. If an answer raises a flag, you get one follow-up on it and nothing more. Runs 100% locally in your browser with no account or email required.</p>
+  <button class="btn gold" data-go="start"><span class="startLabel">Start 45-Second Focus Check</span><svg><use href="#arr"/></svg></button>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="f">
+  <div><a class="lock" href="https://revande.com/" aria-label="Revande, Virtuosos of Price"></a><em>Theory, executed daily.</em></div>
+  <nav aria-label="Footer"><a href="#model">Methodology</a><a href="#factors">6 Factors</a><a href="https://github.com/revande/revande-nis" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a><a href="https://revande.com/" target="_blank" rel="noopener noreferrer">Revande</a></nav>
+  <small>MIT License · Revande Negative Impact Score</small></div>
+  <p class="disc">The Revande Negative Impact Score (NIS) is Revande's independent open-source diagnostic model, not Airbnb's internal ranking algorithm. Scores are estimates from your own answers, not a prediction of bookings or revenue.</p></div></footer>
+</div>
+
+<!-- ───────────── Focus mode ───────────── -->
+<style>
+#focus{position:fixed;inset:0;z-index:40;overflow:hidden auto;background-color:var(--bg);display:flex;flex-direction:column}
+#focus::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 55% at 50% 100%,rgba(15,41,34,.6),transparent 75%);pointer-events:none}
+#hair{position:fixed;inset:0 0 auto;height:2px;background:rgba(201,166,89,.12);z-index:2}#hair i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brass),var(--gold) 60%,var(--foil2));transition:transform .7s var(--ease)}
+.fbar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:84px;flex:none;padding-inline:max(20px,3vw)}.fbar p{color:var(--mute);font-size:14px;text-align:center}.fbar .txt{justify-self:end;text-decoration:none;color:var(--mute);padding:0 4px}.fbar .txt:hover{color:var(--ink)}
+#canvas{position:relative;flex:1;display:grid;align-items:center;padding:16px 20px 56px}
+#slide{width:min(672px,100%);margin:auto}
+#slide h2{font-size:clamp(27px,4vw,40px);line-height:1.18;margin:14px 0 12px;text-align:center}#slide .eyebrow,#slide .hint{text-align:center}#slide .hint{color:var(--mute);max-width:56ch;margin:0 auto 30px}
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;align-items:center;width:100%;text-align:left;padding:16px 22px 17px 18px;min-height:78px;background:var(--card);border:1px solid rgba(201,166,89,.17);border-radius:6px;transition:border-color .25s,background .25s,box-shadow .35s,transform .2s var(--ease)}
+.opt kbd{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(201,166,89,.32);border-radius:4px;font:500 15px/1 Inter,sans-serif;color:var(--gold);transition:background .2s,color .2s}
+.opt b{display:block;font-weight:600;font-size:17px;line-height:1.35}.opt span span{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}
+@media(hover:hover){.opt:hover{border-color:rgba(201,166,89,.62);background:var(--up);box-shadow:0 0 0 1px rgba(201,166,89,.12),0 16px 44px -26px rgba(235,208,136,.55)}}
+.opt:active{transform:scale(.992)}.opt.on{border-color:var(--foil);background:linear-gradient(100deg,#1D2430,#1a2029);box-shadow:0 0 0 1px var(--foil),0 0 46px -14px rgba(235,208,136,.6)}.opt.on kbd{background:var(--foil);color:#0B0E14;border-color:var(--foil)}
+.under{display:flex;justify-content:space-between;align-items:center;margin-top:18px;min-height:48px}.under button{min-height:48px;padding:0 8px;color:var(--mute);font-weight:500;transition:color .2s}.under button:hover{color:var(--foil)}.under button:last-child{margin-left:auto}
+.under kbd{font:500 13px/1 Inter,sans-serif;border:1px solid rgba(201,166,89,.25);border-radius:3px;padding:3px 6px;margin-left:8px;color:var(--gold)}
+@media(max-width:700px){.fbar{grid-template-columns:auto 1fr auto;height:72px;gap:10px}.fbar .lock span:last-child{display:none}.fbar .lock .mk{height:40px}#canvas{padding:8px 16px 32px;align-items:start}.opt{padding:13px 16px 14px 14px;gap:14px;min-height:70px}#slide .hint{margin-bottom:22px;font-size:15px}}
+@media(hover:none){.under kbd{display:none}}
+@media(max-height:760px) and (min-width:701px){.fbar{height:68px}#slide .hint{margin-bottom:20px}.opt{min-height:68px;padding-block:11px 12px}#canvas{padding-bottom:20px}.under{margin-top:8px}}
+</style>
+<section id="focus" class="grid" hidden aria-label="Focus check">
+  <div id="hair" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <div class="fbar"><a class="lock" href="https://revande.com/" aria-label="Revande, Virtuosos of Price"></a><p id="stepLine"></p><button class="txt" id="exit">Exit</button></div>
+  <div id="canvas"><div id="slide"></div></div>
+</section>
+
+<!-- ───────────── Scorecard ───────────── -->
+<style>
+#card{min-height:100vh;background:radial-gradient(70% 640px at 30% 0,rgba(15,41,34,.55),transparent),var(--bg)}
+.cbar{height:80px;border-bottom:1px solid rgba(201,166,89,.1)}.cbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}.cbar .r{display:flex;gap:10px;align-items:center}.cbar .btn{min-height:42px;padding:8px 17px;font-size:15px}
+#sampleNote{background:rgba(201,166,89,.09);border-bottom:1px solid var(--line);text-align:center;padding:12px 20px;font-size:15px}
+.ctitle{padding:52px 0 34px}.ctitle h1{font-size:clamp(32px,4.3vw,50px);margin-top:10px;outline:none}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;padding-bottom:96px}
+.panel{background:var(--card);border:1px solid rgba(201,166,89,.16);border-radius:6px;padding:30px}
+.gauge{position:sticky;top:24px;padding:30px 28px 26px;background:linear-gradient(180deg,#151B25,#11161F)}
+.gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.num{position:relative;margin-top:-37%;text-align:center;padding-bottom:4px}
+.num strong{font:500 clamp(68px,8.4vw,104px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;display:block}.num strong sup{font-size:.36em;vertical-align:baseline;position:relative;top:-.95em;letter-spacing:0;color:var(--mute);margin-left:.06em}
+.num .bnd{font:500 21px/1.3 var(--serif)}.num .proj{min-height:26px;color:var(--mute);font-size:15px;margin-top:4px}.num .proj b{color:var(--ink);font-weight:600}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:0 2px}
+.facts{margin-top:16px}.facts div{padding:14px 0;border-top:1px solid rgba(201,166,89,.13)}.facts dt{color:var(--mute);font-size:14px}.facts dd{font-weight:600}.facts dd span{display:block;font-weight:400;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}
+.gauge .txt{min-height:40px}
+.col{display:grid;gap:32px}.panel h2{font-size:28px;margin-bottom:8px}.panel .sub{color:var(--mute);margin-bottom:20px}
+.trap{border-color:rgba(224,145,50,.42);background:linear-gradient(150deg,rgba(224,145,50,.09),var(--card) 55%)}.trap li{padding:15px 0;border-top:1px solid rgba(224,145,50,.2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}.trap b{font-weight:600}.trap em{font-style:normal;color:var(--elev);font-weight:600;white-space:nowrap}.trap p{color:var(--mute);grid-column:1/-1;font-size:15px}
+.fhead{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.fhead .txt{font-size:15px}
+.fix label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 16px;padding:17px 0;border-top:1px solid rgba(201,166,89,.13);cursor:pointer;align-items:start}
+.fix input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:1px 0 0;border:1px solid rgba(201,166,89,.5);border-radius:4px;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.fix input::after{content:"";width:6px;height:11px;border:solid #0B0E14;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .25s var(--ease)}.fix input:checked{background:var(--foil);border-color:var(--foil)}.fix input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.fix label:hover b{color:var(--foil)}.fix b{font-weight:600;line-height:1.4;display:block;transition:color .2s}.fix p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:3px}
+.fix .dr{text-align:right;font:500 23px/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--foil);white-space:nowrap}.fix .dr small{display:block;font:500 13px/1.5 Inter,sans-serif;color:var(--mute)}
+.fine{color:var(--mute);font-size:14px;margin-top:14px;padding-top:16px;border-top:1px solid rgba(201,166,89,.13)}
+.pl{border-top:1px solid rgba(201,166,89,.13)}.pl summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:baseline}.pl summary::-webkit-details-marker{display:none}.pl summary:hover b{color:var(--foil)}
+.pl b{font-weight:600}.pl summary small{color:var(--mute);font-size:14px;margin-left:9px;font-weight:400;white-space:nowrap}.pl .v{font:500 21px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.track{grid-column:1/-1;position:relative;height:6px;border-radius:3px;background:rgba(201,166,89,.1);overflow:hidden}.track i{position:absolute;inset:0;transform-origin:0 50%;border-radius:3px;transition:transform .8s var(--ease)}.track i.was{opacity:.28}
+.track.none{background:repeating-linear-gradient(115deg,rgba(201,166,89,.28) 0 4px,transparent 4px 10px)}
+.pl ul{padding:0 0 16px}.pl li{display:flex;justify-content:space-between;gap:16px;color:var(--mute);font-size:15px;padding:4px 0}.pl li span:last-child{color:var(--ink);white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px}.tools .btn{font-size:15px;min-height:46px;padding:10px 18px}
+#mini{position:fixed;z-index:15;inset:auto 0 0;display:none;background:rgba(17,22,31,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 20px 12px}
+#mini div{display:flex;justify-content:space-between;align-items:baseline}#mini b{font:500 25px/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums}#mini span{color:var(--mute);font-size:15px}
+.cfoot{border-top:1px solid rgba(201,166,89,.1);padding:28px 0 90px;color:var(--mute);font-size:13px}
+@media(max-width:940px){.board{grid-template-columns:minmax(0,1fr);gap:22px}.gauge{position:static}.num strong{font-size:clamp(72px,20vw,120px)}.num{margin-top:-34%}.col{gap:22px}body[data-view=card] #mini.show{display:block}.ctitle{padding:36px 0 24px}}
+@media(max-width:560px){.panel{padding:24px 20px}.fix label{grid-template-columns:26px minmax(0,1fr);gap:4px 14px}.fix .dr{grid-column:2;text-align:left;font-size:20px}.fix .dr small{display:inline;margin-left:8px}.tools .btn{flex:1 1 40%}.cbar .lock .mk{height:42px}.cbar .btn.gold{display:none}}
+</style>
+<section id="card" hidden aria-label="Scorecard">
+  <div class="cbar"><div class="wrap"><a class="lock" href="https://revande.com/" aria-label="Revande, Virtuosos of Price"></a><div class="r"><button class="btn retake">Retake Check</button><a class="btn gold" href="https://github.com/revande/revande-nis" target="_blank" rel="noopener noreferrer">View on GitHub</a></div></div></div>
+  <p id="sampleNote" hidden>Sample scorecard, built from made-up answers. <button class="txt" data-go="fresh" style="min-height:0">Score your own listing</button></p>
+  <div class="wrap">
+    <div class="ctitle"><p class="eyebrow">Your Negative Impact Score</p><h1 id="ctitle" tabindex="-1"></h1></div>
+    <div class="board">
+      <aside class="panel gauge">
+        <svg id="cardDial" role="img"></svg>
+        <div class="num"><strong id="num"></strong><div class="bnd" id="bnd"></div><p class="proj" id="proj" aria-live="polite"></p></div>
+        <div class="ends"><span>0 Clean</span><span>100 Severe</span></div>
+        <dl class="facts"><div><dt>Pricing signal</dt><dd id="sig"></dd></div><div id="rangeBox"><dt>Possible range</dt><dd id="rng"></dd></div><div><dt>Confidence</dt><dd id="conf"></dd></div></dl>
+        <button class="txt" id="fill">Answer skipped questions</button>
+      </aside>
+      <div class="col">
+        <div class="panel trap" id="traps" hidden><h2>Compounding Traps</h2><p class="sub">Two linked factors are failing together, which costs more than either one alone.</p><ul id="trapList"></ul></div>
+        <div class="panel"><div class="fhead"><h2 style="margin:0">What to Fix First</h2><button class="txt" id="quick">Tick all quick wins</button></div><p class="sub" id="fixSub">Tick a fix to see where your score would land.</p><div class="fix" id="fixes"></div><button class="txt" id="more"></button><p class="fine" id="fixFine">Each drop is measured on its own against your current score. Ticked fixes are recalculated together, so the combined drop is not a simple sum.</p></div>
+        <div class="panel"><h2>Six-Factor Breakdown</h2><p class="sub">0 is clean, 100 is severe. Open a factor to see what drives it.</p><div id="pillars"></div></div>
+        <div class="tools"><button class="btn retake">Retake Check</button><button class="btn" id="copySum">Copy Summary</button><button class="btn" id="dlJson">Download JSON</button><button class="btn" id="tune">Fine-Tune Exact Signals / CSV</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="mini" aria-hidden="true"><div><span>Score</span><b id="miniNum"></b></div></div>
+  <div class="cfoot"><div class="wrap">The Revande Negative Impact Score (NIS) is Revande's independent open-source diagnostic model, not Airbnb's internal ranking algorithm. Scores are estimates from your own answers, not a prediction of bookings or revenue.</div></div>
+</section>
+
+<!-- ───────────── Exact signals drawer ───────────── -->
+<style>
+dialog{color:var(--ink);background:#10151D;border:0;border-left:1px solid var(--line);margin:0 0 0 auto;padding:0;height:100%;max-height:none;width:min(520px,100%);max-width:none}
+dialog::backdrop{background:rgba(5,7,11,.72)}dialog[open]{animation:dr .45s var(--ease)}@keyframes dr{from{transform:translateX(60px);opacity:0}}
+.dtop{position:sticky;top:0;z-index:1;background:#10151D;padding:24px 28px 16px;border-bottom:1px solid rgba(201,166,89,.13);display:flex;justify-content:space-between;align-items:center}.dtop h2{font-size:26px}
+.dbody{padding:20px 28px 36px}.dbody>p{color:var(--mute);margin-bottom:14px}.dbody h3{font-size:20px;margin:26px 0 6px;color:var(--gold)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 16px;align-items:center;padding:8px 0}.sg label{line-height:1.4}.sg .in{display:flex;align-items:center;background:var(--bg);border:1px solid rgba(201,166,89,.24);border-radius:4px;padding:0 11px;color:var(--mute);font-size:14px;transition:border-color .2s}.sg .in:focus-within{border-color:var(--foil)}
+.sg input{flex:1;width:100%;height:44px;background:none;border:0;outline:0;color:var(--ink);font:500 16px Inter,sans-serif;padding:0 4px;-moz-appearance:textfield}.sg input::-webkit-inner-spin-button{display:none}.sg .er{grid-column:1/-1;color:#EE8B86;font-size:14px}
+#csv{width:100%;min-height:116px;background:var(--bg);color:var(--ink);border:1px solid rgba(201,166,89,.24);border-radius:4px;padding:12px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical;margin:10px 0 12px}
+#csvMsg{margin-top:12px;font-size:15px;color:var(--ink);white-space:pre-line}
+#toast{position:fixed;z-index:60;left:50%;bottom:32px;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--foil);color:#0B0E14;font-weight:500;padding:12px 22px;border-radius:4px;transition:.35s var(--ease);max-width:calc(100% - 40px);text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<dialog id="drawer" aria-labelledby="dt"><div class="dtop"><h2 id="dt">Exact Signals</h2><button class="btn" id="dclose" style="min-height:44px;padding:8px 18px">Done</button></div>
+<div class="dbody"><p>Type real numbers where you have them. Each one replaces the estimate from your answers, and the score updates as you type.</p><div id="sigs"></div>
+<h3>Paste or load a CSV</h3><p>Two columns: signal name, value.</p><textarea id="csv" aria-label="CSV text" spellcheck="false" placeholder="listing_to_book,1.6&#10;weekend_min_nights,3&#10;star_rating,4.82"></textarea>
+<div class="tools"><button class="btn" id="csvGo">Apply CSV</button><button class="btn" id="csvTpl">Copy Template</button><label class="btn" style="cursor:pointer">Choose File<input type="file" id="csvFile" accept=".csv,.txt,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" id="sigClear">Clear All Signals</button></div><p id="csvMsg" aria-live="polite"></p></div></dialog>
+<div id="toast" role="status"></div>
+
+<script id="nis-engine">
+/* Revande Negative Impact Score (NIS) v1.1.0 - Open-Source Scoring Engine (MIT)
+ * Exact non-compensatory M4 bottleneck geometry + 4 headroom-bounded Noisy-OR traps
+ * + Universal Missing-Data Envelope Theorem [min, max] + counterfactual delta_nis.
+ */
+const LAMBDA_SUB = 0.35;
+const LAMBDA_MAIN = 0.42;
+const TRAP_THRESHOLD = 35;
+
+function bandOf(n) {
+  if (n < 25) return 'Low';
+  if (n < 50) return 'Moderate';
+  if (n < 75) return 'Elevated';
+  return 'Critical';
+}
+
+function tierOf(coverage) {
+  if (coverage >= 0.80) return 'High';
+  if (coverage >= 0.50) return 'Moderate';
+  return 'Preliminary';
+}
+
+function evalPiecewise(x, pts) {
+  if (x <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    if (x <= x1) return x1 === x0 ? y1 : y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+  }
+  return pts[pts.length - 1][1];
+}
+
+function blendM4(values, weights, lambda) {
+  let wSum = 0, lin = 0, maxV = 0;
+  for (let i = 0; i < values.length; i++) {
+    const v = Math.max(0, Math.min(100, values[i]));
+    const w = weights[i];
+    wSum += w;
+    lin += w * v;
+    if (v > maxV) maxV = v;
+  }
+  if (wSum <= 0) return { score: 0, L: 0, M4: 0 };
+  const L = lin / wSum;
+  let M4 = 0;
+  if (maxV > 0) {
+    let q = 0;
+    for (let i = 0; i < values.length; i++) {
+      const r = Math.max(0, Math.min(100, values[i])) / maxV;
+      q += (weights[i] / wSum) * (r * r * r * r);
+    }
+    M4 = maxV * Math.sqrt(Math.sqrt(q));
+  }
+  return { score: (1 - lambda) * L + lambda * M4, L, M4 };
+}
+
+function combine(S) {
+  const vals = [], wts = [];
+  for (const p of PILLARS) {
+    if (S[p.id] != null) { vals.push(S[p.id]); wts.push(p.w); }
+  }
+  if (!vals.length) return { B: null, nis: null, L: null, M4: null, traps: [] };
+  const { score: B, L, M4 } = blendM4(vals, wts, LAMBDA_MAIN);
+  let prod = 1;
+  const active = [];
+  for (const tr of TRAPS) {
+    const sa = S[tr.pair[0]], sb = S[tr.pair[1]];
+    if (sa != null && sb != null && sa > TRAP_THRESHOLD && sb > TRAP_THRESHOLD) {
+      const tau = ((sa - TRAP_THRESHOLD) / (100 - TRAP_THRESHOLD)) * ((sb - TRAP_THRESHOLD) / (100 - TRAP_THRESHOLD));
+      const g = tr.gamma * tau;
+      prod *= (1 - g);
+      active.push({ name: tr.name, weight: g });
+    }
+  }
+  const psi = 1 - prod;
+  const uplift = (100 - B) * psi;
+  const nis = Math.max(0, Math.min(100, B + uplift));
+  const wTot = active.reduce((a, b) => a + b.weight, 0);
+  const traps = active.map(t => ({ name: t.name, adds: wTot > 0 ? uplift * (t.weight / wTot) : 0 }));
+  return { B, nis, L, M4, traps };
+}
+
+function readings(answers, exact, appliedFixes = []) {
+  const F = {};
+  for (const p of PILLARS) {
+    const a = answers[p.id];
+    if (a != null && a !== 'skip') {
+      const opt = Q[p.id].a[a];
+      if (opt && opt.readings) {
+        for (const [fid, val] of Object.entries(opt.readings)) {
+          F[fid] = { v: val, soft: true };
+        }
+      }
+      const fu = answers[p.id + '+'];
+      if (fu != null && fu !== 'skip') {
+        const fopt = Q[p.id].f[fu];
+        if (fopt && fopt.readings) {
+          for (const [fid, val] of Object.entries(fopt.readings)) {
+            F[fid] = { v: val, soft: false };
+          }
+        }
+      }
+    }
+  }
+  if (exact) {
+    for (const sig of SIGNALS) {
+      if (exact[sig.id] != null && Number.isFinite(exact[sig.id])) {
+        F[sig.factorId] = { v: sig.toSeverity(exact[sig.id]), exact: true };
+      }
+    }
+  }
+  for (const fx of appliedFixes) {
+    if (F[fx.f]) F[fx.f] = { v: 0, exact: F[fx.f].exact, soft: false };
+  }
+  return F;
+}
+
+function scoreNIS(F) {
+  const S = {}, Smin = {}, Smax = {};
+  let obsWeight = 0;
+  for (const p of PILLARS) {
+    const obsV = [], obsW = [], minV = [], maxV = [], allW = [];
+    let pObsW = 0;
+    for (const f of p.factors) {
+      allW.push(f.u);
+      const r = F[f.id];
+      if (r != null && r.v != null) {
+        obsV.push(r.v); obsW.push(f.u); pObsW += f.u;
+        minV.push(r.v); maxV.push(r.v);
+      } else {
+        minV.push(0); maxV.push(100);
+      }
+    }
+    obsWeight += p.w * pObsW;
+    S[p.id] = obsV.length ? blendM4(obsV, obsW, LAMBDA_SUB).score : null;
+    Smin[p.id] = blendM4(minV, allW, LAMBDA_SUB).score;
+    Smax[p.id] = blendM4(maxV, allW, LAMBDA_SUB).score;
+  }
+  const c = combine(S);
+  const cMin = combine(Smin);
+  const cMax = combine(Smax);
+  return {
+    nis: c.nis,
+    B: c.B,
+    min: cMin.nis,
+    max: cMax.nis,
+    coverage: obsWeight,
+    S,
+    traps: c.traps
+  };
+}
+
+function fixList(answers, exact) {
+  const baseF = readings(answers, exact);
+  const now = scoreNIS(baseF);
+  if (now.nis == null) return [];
+  const out = [];
+  for (const fx of FIXES) {
+    if (!baseF[fx.f] || baseF[fx.f].v <= 1) continue;
+    const after = scoreNIS(readings(answers, exact, [fx]));
+    const drop = Math.max(0, now.nis - after.nis);
+    if (drop > 0.05) out.push({ ...fx, drop });
+  }
+  const rank = { 'Quick Win': 0, Operational: 1, Structural: 2 };
+  out.sort((a, b) => (b.drop - a.drop) || (rank[a.e] - rank[b.e]));
+  return out;
+}
+
+function pricingSignal(answers, exact) {
+  const a = answers.pricing, fu = answers['pricing+'];
+  const adr = exact?.adr_vs_comp_pct;
+  const fee = exact?.cleaning_fee_share_pct;
+  const early = exact?.early_sellout_underpricing_gap_days;
+  const stale = exact?.dynamic_pricing_freshness_days;
+
+  if (adr != null || fee != null || early != null || stale != null) {
+    if ((adr != null && adr <= -12) || (early != null && early >= 25)) {
+      return ['Underpriced (Selling Out Early)', 'Peak dates are filling far ahead of market. Raise far-out premiums and base rates to stop leaving margin behind.'];
+    }
+    if (adr != null && adr >= 15 && fee != null && fee >= 22) {
+      return ['Overpriced & Heavy Fees', 'Both nightly rates and checkout cleaning fees sit above nearby comps, creating strong booking resistance.'];
+    }
+    if (adr != null && adr >= 15) {
+      return ['Overpriced vs. Comps', 'Nightly pricing sits above comparable listings, suppressing clicks and conversion.'];
+    }
+    if (fee != null && fee >= 22) {
+      return ['High Cleaning / Checkout Fees', 'Fixed cleaning fees spike short-stay checkout totals; consider rebundling part of the fee into nightly rates.'];
+    }
+    if (stale != null && stale >= 45) {
+      return ['Stale / Unsynced Rates', 'Rates have not been actively adjusted recently; verify PriceLabs/PMS sync is live.'];
+    }
+    return ['Balanced Pricing', 'Nightly rates and fees sit near comparable market norms.'];
+  }
+
+  if (a == null || a === 'skip') {
+    return ['Not answered yet', 'Answer the pricing question or enter exact ADR/fee signals to diagnose your pricing regime.'];
+  }
+  if (a === 0) return ['Balanced Pricing', 'Dynamic pricing is syncing cleanly and total checkout price tracks nearby comps.'];
+  if (a === 1 || fu === 2) return ['Underpriced (Selling Out Early)', 'High occupancy is masking underpriced peak weekends. Add far-out premiums 45-120 days ahead.'];
+  if (fu === 3) return ['Overpriced & Heavy Fees', 'Both nightly rate and cleaning fee sit above nearby comps, compounding checkout drop-off.'];
+  if (fu === 1) return ['High Cleaning / Checkout Fees', 'Your fixed cleaning fee creates a 2-night checkout wall; test rebundling or a short-stay cleaning fee.'];
+  if (a === 2) return ['Stale / Unsynced Rates', 'Manual rates, paused sync, or Airbnb Smart Pricing conflicts leave rates drifting behind local demand.'];
+  return ['Overpriced vs. Comps', 'Rates clamped to a high minimum floor or priced above comps are slowing booking velocity.'];
+}
+</script>
+<script id="nis-content">
+/* Revande NIS v1.1.0 - Canonical 6 Pillars, 24 Sub-Factors, Adaptive Questions & Exact Signals */
+const PILLARS = [
+  {
+    id: 'pricing', name: 'Pricing Competitiveness', step: 'Pricing & Sync', w: 0.24,
+    factors: [
+      { id: 'adr_vs_comp_pct', name: 'ADR vs comparable set', u: 0.35 },
+      { id: 'cleaning_fee_share_pct', name: 'Cleaning & fixed fee share', u: 0.25 },
+      { id: 'early_sellout_underpricing_gap_days', name: 'Early sellout lead-time gap', u: 0.20 },
+      { id: 'dynamic_pricing_freshness_days', name: 'Rate sync & calibration freshness', u: 0.20 }
+    ]
+  },
+  {
+    id: 'conversion', name: 'Booking Conversion', step: 'Booking Friction', w: 0.20,
+    factors: [
+      { id: 'conversion_rate_vs_market_ratio', name: 'Listing-to-book conversion vs market', u: 0.35 },
+      { id: 'response_time_hours', name: 'Pre-booking reply speed', u: 0.25 },
+      { id: 'instant_book_friction', name: 'Instant Book vs approval friction', u: 0.20 },
+      { id: 'host_cancellation_rate_pct', name: 'Host-initiated cancellations (12m)', u: 0.20 }
+    ]
+  },
+  {
+    id: 'calendar', name: 'Calendar Restrictions', step: 'Calendar Rules', w: 0.16,
+    factors: [
+      { id: 'min_stay_excess_nights', name: 'Minimum stay above market stay', u: 0.35 },
+      { id: 'orphan_gap_nights_pct', name: 'Unbookable 1-2n orphan gaps', u: 0.25 },
+      { id: 'advance_notice_days', name: 'Advance notice cutoff', u: 0.20 },
+      { id: 'booking_window_months', name: 'Open forward booking window', u: 0.20 }
+    ]
+  },
+  {
+    id: 'listing', name: 'Listing Quality', step: 'Photos & Listing', w: 0.14,
+    factors: [
+      { id: 'photo_quality_gap_score', name: 'Cover & top-5 photo quality gap', u: 0.35 },
+      { id: 'missing_core_amenities_count', name: 'Missing search-filter amenities', u: 0.25 },
+      { id: 'photo_count', name: 'Total room-by-room photo depth', u: 0.20 },
+      { id: 'listing_copy_completeness_pct', name: 'Title & 5-section copy completeness', u: 0.20 }
+    ]
+  },
+  {
+    id: 'trust', name: 'Guest Satisfaction', step: 'Reviews & Trust', w: 0.14,
+    factors: [
+      { id: 'overall_rating', name: 'Overall star rating (4.80/4.70 cliff)', u: 0.40 },
+      { id: 'lowest_subrating', name: 'Weakest category sub-rating', u: 0.25 },
+      { id: 'recent_low_review_count_90d', name: 'Low reviews (<=3 stars) in last 90d', u: 0.20 },
+      { id: 'total_review_count', name: 'Total public review depth', u: 0.15 }
+    ]
+  },
+  {
+    id: 'revenue', name: 'Revenue Performance', step: 'Forward Pace & Yield', w: 0.12,
+    factors: [
+      { id: 'revpar_index_pct', name: 'RevPAR index vs comparable market', u: 0.40 },
+      { id: 'forward_30d_pace_gap_pct', name: 'Next 14-30d occupancy pace lag', u: 0.25 },
+      { id: 'forward_60d_pace_gap_pct', name: 'Next 60d occupancy pace lag', u: 0.20 },
+      { id: 'weekend_adr_capture_ratio', name: 'Weekend vs weekday rate spread', u: 0.15 }
+    ]
+  }
+];
+
+const TRAPS = [
+  { id: 'visibility_conversion_spiral', name: 'Pricing-Conversion Friction Spiral', pair: ['pricing', 'conversion'], gamma: 0.14 },
+  { id: 'pricing_revenue_leakage', name: 'Pricing-Revenue Yield Leakage', pair: ['pricing', 'revenue'], gamma: 0.12 },
+  { id: 'calendar_revenue_orphan_leak', name: 'Calendar-Revenue Orphan Leak', pair: ['calendar', 'revenue'], gamma: 0.12 },
+  { id: 'trust_quality_deficit', name: 'Trust-Quality Perception Deficit', pair: ['trust', 'listing'], gamma: 0.12 }
+];
+
+const Q = {
+  pricing: {
+    q: 'How are your nightly prices set and syncing right now?',
+    hint: 'Broken sync, Smart Pricing conflicts, and floor-clamped rates are the #1 silent pricing leaks.',
+    a: [
+      { t: 'Dynamic pricing synced & aligned with nearby comps', d: 'Rates update weekly, floor/max set, total price fits local comps', readings: { adr_vs_comp_pct: 0, cleaning_fee_share_pct: 0, early_sellout_underpricing_gap_days: 0, dynamic_pricing_freshness_days: 0 } },
+      { t: 'Weekends & peak dates book out 30-60+ days early', d: 'High occupancy, likely underpriced or missing far-out premiums', readings: { adr_vs_comp_pct: 48.5, cleaning_fee_share_pct: 0, early_sellout_underpricing_gap_days: 73.5, dynamic_pricing_freshness_days: 45 } },
+      { t: 'Manual / flat rates, sync off, or fighting Smart Pricing', d: 'Prices have not been actively calibrated in 30-90+ days', readings: { adr_vs_comp_pct: 24, cleaning_fee_share_pct: 25, early_sellout_underpricing_gap_days: 0, dynamic_pricing_freshness_days: 72.8 } },
+      { t: 'Stuck at my minimum floor or noticeably pricier than comps', d: 'Dynamic pricing hits floor or checkout total sits above Page-1 comps', readings: { adr_vs_comp_pct: 70.3, cleaning_fee_share_pct: 46, early_sellout_underpricing_gap_days: 0, dynamic_pricing_freshness_days: 35 } }
+    ],
+    fq: 'Check a 2-night checkout on your listing: what is driving the pricing gap?',
+    fhint: 'Fixed cleaning fees above 25% of a 2-night subtotal create short-stay sticker shock.',
+    f: [
+      { t: 'Cleaning fee is under 18% of a 2-night stay', d: 'Fee is fair; the issue is mostly base rate or sync freshness', readings: { cleaning_fee_share_pct: 6.25 } },
+      { t: 'Cleaning fee adds 25-35%+ to a 2-night stay', d: 'Short stays jump sharply at checkout vs. nearby listings', readings: { cleaning_fee_share_pct: 73.3 } },
+      { t: 'Peak weekends sell out 45-60+ days ahead with no far-out premium', d: 'Calendar fills too fast before high-willingness buyers book', readings: { adr_vs_comp_pct: 58.9, early_sellout_underpricing_gap_days: 87.8, cleaning_fee_share_pct: 0 } },
+      { t: 'Both nightly rate (+25%+) and cleaning fee (30%+) sit above comps', d: 'Compound checkout friction across both 2-night and longer stays', readings: { adr_vs_comp_pct: 79.2, cleaning_fee_share_pct: 80, dynamic_pricing_freshness_days: 65 } }
+    ]
+  },
+  conversion: {
+    q: 'Is Instant Book turned ON, and how fast do you reply to inquiries?',
+    hint: 'Request-to-Book adds checkout delay; host cancellations carry heavy trust & ranking drag.',
+    a: [
+      { t: 'Instant Book ON, replies under 1 hour, 0 cancellations', d: 'Smooth guest checkout with no approval bottleneck', readings: { conversion_rate_vs_market_ratio: 0, response_time_hours: 0, instant_book_friction: 0, host_cancellation_rate_pct: 0 } },
+      { t: 'Instant Book ON, but lots of views are not booking', d: 'Guests click in, then drop off before confirming', readings: { conversion_rate_vs_market_ratio: 61, response_time_hours: 6, instant_book_friction: 0, host_cancellation_rate_pct: 0 } },
+      { t: 'Request-to-Book, I approve/reply within 1-6 hours', d: 'Manual screening adds checkout wait before confirmation', readings: { conversion_rate_vs_market_ratio: 40.8, response_time_hours: 25.5, instant_book_friction: 38, host_cancellation_rate_pct: 0 } },
+      { t: 'Request-to-Book (6-24h replies) or host cancellation in last 12m', d: 'Slow approval or host-initiated cancellation hurting conversion', readings: { conversion_rate_vs_market_ratio: 78.9, response_time_hours: 76, instant_book_friction: 75, host_cancellation_rate_pct: 48 } }
+    ],
+    fq: 'Open Airbnb -> Insights -> Conversion (30d): what is your Listing-to-Book rate?',
+    fhint: 'Default NIS practitioner prior for 30-day listing-to-book conversion: ~3% par, under 1.8% weak, under 0.9% severe.',
+    f: [
+      { t: '3.0%+ (on par or above ~2.9% benchmark)', d: 'Conversion rate is healthy once guests land on your page', readings: { conversion_rate_vs_market_ratio: 0 } },
+      { t: '1.8% to 2.9% (slightly below typical median)', d: 'Moderate checkout hesitation or competing discount priority', readings: { conversion_rate_vs_market_ratio: 36 } },
+      { t: '0.9% to 1.7% (weak - views are stalling)', d: 'Roughly half of typical listing-to-book conversion', readings: { conversion_rate_vs_market_ratio: 71.2 } },
+      { t: 'Under 0.9% (severe drop-off at checkout)', d: 'Bottom-decile conversion; strong sticker shock or trust barrier', readings: { conversion_rate_vs_market_ratio: 93.6 } }
+    ]
+  },
+  calendar: {
+    q: 'What minimum stay do guests actually hit when searching your weekends?',
+    hint: 'Check custom trip-length rules too - a hidden 3-night weekend lock removes you from 2-night searches.',
+    a: [
+      { t: '1-2 night min, open 9+ months, same/next-day notice', d: 'No restrictive minimum stay blocking typical guest searches', readings: { min_stay_excess_nights: 0, orphan_gap_nights_pct: 6.6, advance_notice_days: 0, booking_window_months: 0 } },
+      { t: '2-3 night min or 2-day advance notice cutoff', d: 'Slightly tighter than typical short-stay search windows', readings: { min_stay_excess_nights: 37, orphan_gap_nights_pct: 31.4, advance_notice_days: 32, booking_window_months: 15 } },
+      { t: '3-4 night min (global or custom weekend rule)', d: 'Filters out 2-night weekend shoppers and creates gaps', readings: { min_stay_excess_nights: 68.5, orphan_gap_nights_pct: 65.4, advance_notice_days: 55, booking_window_months: 45 } },
+      { t: '5+ night min, or calendar closed past 1-3 months', d: 'Severe search-eligibility loss on short and early planners', readings: { min_stay_excess_nights: 92.5, orphan_gap_nights_pct: 89.6, advance_notice_days: 75, booking_window_months: 72.8 } }
+    ],
+    fq: 'When a 1- or 2-night gap opens between bookings, can guests book it?',
+    fhint: 'A hard weekend minimum floor >= 2 nights traps 100% of 1-night orphan gaps unbookable.',
+    f: [
+      { t: 'Yes - orphan-gap rules auto-drop min stay to Gap Length', d: '1-2 night pockets between bookings stay bookable', readings: { orphan_gap_nights_pct: 8.8, advance_notice_days: 12 } },
+      { t: 'Some 1-2 night gaps sit stranded (~5-10% of open nights)', d: 'Occasional unbookable pockets over the next 60 days', readings: { orphan_gap_nights_pct: 40.9, advance_notice_days: 32 } },
+      { t: 'Frequent unbookable gaps (12-20%) + 2-3 day notice cutoff', d: 'Minimum stay or hard floor prevents gap-filling bookings', readings: { orphan_gap_nights_pct: 72.3, advance_notice_days: 55, booking_window_months: 45 } },
+      { t: '25%+ stranded gaps or calendar only open 1-2 months ahead', d: 'Heavy calendar lock starving both search visibility and occupancy', readings: { orphan_gap_nights_pct: 100, advance_notice_days: 75, booking_window_months: 72.8 } }
+    ]
+  },
+  listing: {
+    q: 'Compare your #1 cover photo & first 5 photos to Page-1 listings nearby:',
+    hint: 'Your cover photo drives search click-through rate; weak cover imagery suppresses clicks before guests ever compare your price.',
+    a: [
+      { t: 'Bright pro hero photo, 25+ ordered photos, benefit-led title', d: 'Stands out in search results with full room-by-room story', readings: { photo_quality_gap_score: 7, missing_core_amenities_count: 0, photo_count: 0, listing_copy_completeness_pct: 0 } },
+      { t: 'Decent photos (15-24), but cover does not pop vs. top comps', d: 'Solid home, but first-5 gallery sequence or lighting trails Page 1', readings: { photo_quality_gap_score: 36.6, missing_core_amenities_count: 22, photo_count: 19.5, listing_copy_completeness_pct: 20 } },
+      { t: 'Phone / older photos (8-14) or cluttered spec title ("4BR | WiFi | Pool")', d: 'Weak click-through appeal or pipe-stuffed title', readings: { photo_quality_gap_score: 70.2, missing_core_amenities_count: 48, photo_count: 48.6, listing_copy_completeness_pct: 48.8 } },
+      { t: 'Under 8 photos, dark cover, or bare description sections', d: 'Missing visual proof of key rooms, beds, or amenities', readings: { photo_quality_gap_score: 91.2, missing_core_amenities_count: 86, photo_count: 83.3, listing_copy_completeness_pct: 86.6 } }
+    ],
+    fq: 'Are all market-standard search filters checked in Airbnb AND shown in photos?',
+    fhint: 'Unchecked filters (Wi-Fi, AC, workspace, parking, washer/dryer, pool/hot tub) hide you from filtered searches.',
+    f: [
+      { t: 'Yes - all core filters checked, photographed & all 5 text sections filled', d: 'Bedrooms, beds, and max guests match room-by-room photos', readings: { missing_core_amenities_count: 0, listing_copy_completeness_pct: 0 } },
+      { t: 'Missing 1 key filter or some description sections are bare', d: 'One unchecked filter or incomplete Space/Access/Neighborhood copy', readings: { missing_core_amenities_count: 22, listing_copy_completeness_pct: 28 } },
+      { t: 'Missing 2-3 core search filters common in top nearby comps', d: 'Losing filtered searches before guests ever see your price', readings: { missing_core_amenities_count: 72, listing_copy_completeness_pct: 52 } },
+      { t: 'Missing 4+ core filters & photo/copy coverage is incomplete', d: 'Severe merchandising deficit vs. Page-1 competition', readings: { missing_core_amenities_count: 100, listing_copy_completeness_pct: 90.4 } }
+    ]
+  },
+  trust: {
+    q: 'What is your exact public Airbnb star rating right now?',
+    hint: 'Guest Favorite eligibility and buyer trust drop sharply below 4.80 and 4.70 stars.',
+    a: [
+      { t: '4.90+ stars (30+ reviews, no recent 1-3 star hit)', d: 'Strong social proof and Guest Favorite trust signal', readings: { overall_rating: 0, lowest_subrating: 0, recent_low_review_count_90d: 0, total_review_count: 0 } },
+      { t: '4.80 to 4.89 stars', d: 'Solid rating, sitting near the 4.80 trust threshold', readings: { overall_rating: 15.6, lowest_subrating: 21.9, recent_low_review_count_90d: 0, total_review_count: 4.8 } },
+      { t: 'New listing (under 10 public reviews so far)', d: 'Early ratings look fine, but low review count adds skepticism', readings: { overall_rating: 6.9, lowest_subrating: 8, recent_low_review_count_90d: 0, total_review_count: 52.4 } },
+      { t: 'Under 4.80 stars (4.79 or lower)', d: 'Noticeable trust drag hurting both click-through and conversion', readings: { overall_rating: 60, lowest_subrating: 66, recent_low_review_count_90d: 38, total_review_count: 8 } }
+    ],
+    fq: 'Check your sub-ratings & last 90 days: any weak category or 1-3 star review?',
+    fhint: 'A weak Value sub-rating signals checkout price mismatch; Cleanliness/Check-in signals ops gaps.',
+    f: [
+      { t: 'All sub-ratings 4.85+ and zero 1-3 star reviews in last 90 days', d: 'No active operational or recency trust shock', readings: { lowest_subrating: 2.7, recent_low_review_count_90d: 0 } },
+      { t: 'Lowest sub-rating is 4.65-4.79 (e.g. Value or Accuracy)', d: 'No recent 1-3 star hit, but one category trails expectations', readings: { lowest_subrating: 29.3, recent_low_review_count_90d: 0 } },
+      { t: 'One 1-3 star review in last 90 days, or sub-rating 4.50-4.64', d: 'Recent low review sits right at the top of your listing page', readings: { lowest_subrating: 54, recent_low_review_count_90d: 38 } },
+      { t: 'Two+ 1-3 star reviews in last 90 days, or sub-rating under 4.50', d: 'Active trust crisis suppressing conversion regardless of price', readings: { lowest_subrating: 82.4, recent_low_review_count_90d: 72 } }
+    ]
+  },
+  revenue: {
+    q: 'Count your booked nights over the next 14 days and next 30 days:',
+    hint: 'Default NIS practitioner prior for near-term pace checks: under 7 of the next 14 nights (<50%) or under 40% of the next 30 days.',
+    a: [
+      { t: '7+ of next 14 nights booked (50%+) & 40-75% next 30d at solid rates', d: 'Pacing on or ahead of market without selling out cheap', readings: { revpar_index_pct: 0, forward_30d_pace_gap_pct: 0, forward_60d_pace_gap_pct: 0, weekend_adr_capture_ratio: 0 } },
+      { t: '80%+ of next 30-60 days already booked solid', d: 'Top-decile occupancy - check if flat weekend rates are leaking revenue', readings: { revpar_index_pct: 46.7, forward_30d_pace_gap_pct: 0, forward_60d_pace_gap_pct: 0, weekend_adr_capture_ratio: 49 } },
+      { t: 'Under 7 of next 14 nights booked, or 20-39% of next 30 days', d: 'Near-term bookings are lagging typical 14- and 30-day pace', readings: { revpar_index_pct: 59.5, forward_30d_pace_gap_pct: 48.8, forward_60d_pace_gap_pct: 34, weekend_adr_capture_ratio: 26.1 } },
+      { t: 'Mostly empty (0-3 of next 14 nights, under 20% of next 30 days)', d: 'Severe occupancy stall costing immediate unrecoverable nights', readings: { revpar_index_pct: 93.6, forward_30d_pace_gap_pct: 95.5, forward_60d_pace_gap_pct: 76, weekend_adr_capture_ratio: 45 } }
+    ],
+    fq: 'How do your Fri/Sat prices compare to weekdays, and how is your 60-day pace?',
+    fhint: 'Default NIS practitioner prior expects weekends to price above weekdays (1.15x to 1.25x+ in leisure markets).',
+    f: [
+      { t: 'Weekends priced 25%+ higher than weekdays & 60-day pace is normal', d: 'Peak demand capture is working; near-term gap is isolated', readings: { weekend_adr_capture_ratio: 0, forward_60d_pace_gap_pct: 10 } },
+      { t: 'Flat weekend pricing (~same as weekdays) while booking out fast', d: 'Leaving peak Fri/Sat revenue uncaptured (yield leakage)', readings: { revpar_index_pct: 55.2, weekend_adr_capture_ratio: 65, forward_30d_pace_gap_pct: 0, forward_60d_pace_gap_pct: 0 } },
+      { t: 'Trailing nearby listings by ~15-20 pts over the next 30-60 days', d: 'Mid-horizon bookings falling behind local market curve', readings: { revpar_index_pct: 63.7, forward_30d_pace_gap_pct: 55, forward_60d_pace_gap_pct: 42.4, weekend_adr_capture_ratio: 26.1 } },
+      { t: 'Trailing nearby listings by 30+ pts across 30-60 days', d: 'Deep RevPAR deficit across both near-term and 60-day horizons', readings: { revpar_index_pct: 96.8, forward_30d_pace_gap_pct: 96.5, forward_60d_pace_gap_pct: 87.2, weekend_adr_capture_ratio: 49 } }
+    ]
+  }
+};
+
+const FIXES = [
+  { f: 'adr_vs_comp_pct', t: 'Re-anchor base & weekend rates to true Page-1 comps', d: 'Cut stalled overpriced dates or step up base rates 5-10% on dates filling far ahead of market.', e: 'Quick Win' },
+  { f: 'cleaning_fee_share_pct', t: 'Eliminate the 2-night cleaning fee wall', d: 'Rebundle excess fixed cleaning fee into nightly rates or add an Airbnb short-stay cleaning fee.', e: 'Quick Win' },
+  { f: 'early_sellout_underpricing_gap_days', t: 'Add far-out premiums (45-120 days ahead)', d: 'Protect peak weekends and holidays from selling out months early at ordinary base prices.', e: 'Quick Win' },
+  { f: 'dynamic_pricing_freshness_days', t: 'Repair dynamic pricing sync & weekly calibration', d: 'Ensure exactly one pricing writer (PriceLabs/PMS) is live with Airbnb Smart Pricing off.', e: 'Operational' },
+  { f: 'conversion_rate_vs_market_ratio', t: 'Fix checkout drop-off & sticker shock', d: 'Audit all-in 2-night price vs comps, first-5 photo alignment, and cancellation policy competitiveness.', e: 'Operational' },
+  { f: 'response_time_hours', t: 'Keep pre-booking replies under 30-60 minutes', d: 'Enable saved quick-replies, mobile push routing, or team inbox coverage.', e: 'Quick Win' },
+  { f: 'instant_book_friction', t: 'Enable Instant Book with guest requirements', d: 'Remove manual approval delay while keeping verified ID and positive track-record screening.', e: 'Quick Win' },
+  { f: 'host_cancellation_rate_pct', t: 'Eliminate host-initiated cancellations (0% target)', d: 'Use real-time PMS/channel sync and owner-block workflows to stop double-bookings.', e: 'Operational' },
+  { f: 'min_stay_excess_nights', t: 'Remove restrictive global & hidden custom weekend min-stays', d: 'Audit Airbnb custom trip-length rules so 2-night searchers actually see your listing.', e: 'Quick Win' },
+  { f: 'orphan_gap_nights_pct', t: 'Auto-drop 1-2 night orphan gaps to Gap Length', d: 'Remove hard weekend floors >= 2 on orphan gaps so stranded pockets between bookings can sell.', e: 'Quick Win' },
+  { f: 'advance_notice_days', t: 'Shorten advance notice to same-day or 1 day', d: 'Coordinate cleaner cutoff hours so last-minute shoppers are not filtered out.', e: 'Quick Win' },
+  { f: 'booking_window_months', t: 'Open forward calendar 9-12 months ahead', d: 'Pair a wider booking window with far-out pricing premiums so early planners see you without buying cheap.', e: 'Quick Win' },
+  { f: 'photo_quality_gap_score', t: 'Upgrade hero cover image & first-5 photo tour', d: 'Lead with your highest-desire daylight hero shot and sequence the first 5 photos to answer layout immediately.', e: 'Structural' },
+  { f: 'missing_core_amenities_count', t: 'Check & photograph every market-core search filter', d: 'Verify Wi-Fi, AC, workspace, parking, washer/dryer, and standout amenities are checked in Airbnb.', e: 'Structural' },
+  { f: 'photo_count', t: 'Complete room-by-room gallery coverage (25+ photos)', d: 'Cover every bedroom, bathroom, kitchen, exterior, parking, and amenity with benefit captions.', e: 'Operational' },
+  { f: 'listing_copy_completeness_pct', t: 'Rewrite benefit-led title & fill all 5 description sections', d: 'Replace pipe-stuffed spec titles with <=50-char guest benefit and verify bed/guest counts match.', e: 'Quick Win' },
+  { f: 'overall_rating', t: 'Recover star rating past the 4.80/4.90 trust cliff', d: 'Audit the last 10 reviews for repeat ops defects and institute day-1 post-check-in messages.', e: 'Operational' },
+  { f: 'lowest_subrating', t: 'Fix the single lagging category sub-rating', d: 'Target the weakest dimension directly (turnover photo checklist for Cleanliness, accurate disclosures for Accuracy/Value).', e: 'Operational' },
+  { f: 'recent_low_review_count_90d', t: 'Resolve root issue behind recent 1-3 star reviews', d: 'Fix the operational cause and post calm, factual public responses confirming the fix.', e: 'Operational' },
+  { f: 'total_review_count', t: 'Build early social proof past 15-30 reviews', d: 'Pair competitive launch pricing with smooth check-ins to accelerate 5-star review velocity.', e: 'Structural' },
+  { f: 'revpar_index_pct', t: 'Close RevPAR gap vs comparable market', d: 'Decompose RevPAR into ADR vs occupancy: lift peak rates if full early, or remove visibility/price friction if lagging.', e: 'Operational' },
+  { f: 'forward_30d_pace_gap_pct', t: 'Deploy targeted last-minute step-downs (next 14-30d)', d: 'Clear unsold near-term nights before they expire using calibrated rate and min-stay step-downs.', e: 'Quick Win' },
+  { f: 'forward_60d_pace_gap_pct', t: 'Re-calibrate 31-60d mid-horizon pace & events', d: 'Adjust mid-horizon pricing and min-stay rules before open pockets compress into deep discounts.', e: 'Operational' },
+  { f: 'weekend_adr_capture_ratio', t: 'Separate Fri/Sat pricing curves from Mon-Thu', d: 'Capture leisure willingness-to-pay with a 1.25x+ weekend/weekday rate spread.', e: 'Quick Win' }
+];
+
+const SIGNALS = [
+  { id: 'adr_vs_comp_pct', g: 'Pricing Competitiveness', n: 'ADR vs comparable set', u: '%', min: -80, max: 150, factorId: 'adr_vs_comp_pct', toSeverity: x => evalPiecewise(x, [[-50,95],[-35,72],[-22,38],[-12,14],[-5,0],[0,0],[8,12],[18,42],[30,76],[45,100]]) },
+  { id: 'cleaning_fee_share_pct', g: 'Pricing Competitiveness', n: 'Cleaning fee share of stay', u: '%', min: 0, max: 80, factorId: 'cleaning_fee_share_pct', toSeverity: x => evalPiecewise(x, [[0,0],[10,0],[18,25],[28,60],[40,100]]) },
+  { id: 'early_sellout_underpricing_gap_days', g: 'Pricing Competitiveness', n: 'Early sellout lead-time gap', u: 'd', min: 0, max: 180, factorId: 'early_sellout_underpricing_gap_days', toSeverity: x => evalPiecewise(x, [[0,0],[14,20],[30,52],[60,95],[90,100]]) },
+  { id: 'dynamic_pricing_freshness_days', g: 'Pricing Competitiveness', n: 'Days since rate calibration', u: 'd', min: 0, max: 365, factorId: 'dynamic_pricing_freshness_days', toSeverity: x => evalPiecewise(x, [[0,0],[7,0],[30,25],[90,65],[180,100]]) },
+  { id: 'listing_to_book', g: 'Booking Conversion', n: 'Listing-to-book CVR (30d)', u: '%', min: 0, max: 30, factorId: 'conversion_rate_vs_market_ratio', toSeverity: x => evalPiecewise(x / 2.9, [[0.2,100],[0.4,84],[0.65,52],[0.85,20],[1.0,0]]) },
+  { id: 'response_time_hours', g: 'Booking Conversion', n: 'Median reply time', u: 'h', min: 0, max: 72, factorId: 'response_time_hours', toSeverity: x => evalPiecewise(x, [[0,0],[0.5,0],[2,18],[6,48],[12,76],[24,100]]) },
+  { id: 'instant_book_friction', g: 'Booking Conversion', n: 'Approval friction (0=IB, 2=strict)', u: '', min: 0, max: 2, factorId: 'instant_book_friction', toSeverity: x => evalPiecewise(x, [[0,0],[1,38],[2,75]]) },
+  { id: 'host_cancellation_rate_pct', g: 'Booking Conversion', n: 'Host cancellation rate (12m)', u: '%', min: 0, max: 30, factorId: 'host_cancellation_rate_pct', toSeverity: x => evalPiecewise(x, [[0,0],[1,28],[3,68],[6,100]]) },
+  { id: 'weekend_min_nights', g: 'Calendar Restrictions', n: 'Min stay above market typical', u: 'n', min: 0, max: 30, factorId: 'min_stay_excess_nights', toSeverity: x => evalPiecewise(x, [[0,0],[1,22],[2,52],[4,85],[6,100]]) },
+  { id: 'orphan_gap_nights_pct', g: 'Calendar Restrictions', n: 'Unbookable orphan gap nights', u: '%', min: 0, max: 100, factorId: 'orphan_gap_nights_pct', toSeverity: x => evalPiecewise(x, [[0,0],[5,22],[12,55],[25,100]]) },
+  { id: 'advance_notice_days', g: 'Calendar Restrictions', n: 'Advance notice cutoff', u: 'd', min: 0, max: 30, factorId: 'advance_notice_days', toSeverity: x => evalPiecewise(x, [[0,0],[1,12],[2,32],[3,55],[7,95],[14,100]]) },
+  { id: 'booking_window_months', g: 'Calendar Restrictions', n: 'Open forward booking window', u: 'mo', min: 0, max: 24, factorId: 'booking_window_months', toSeverity: x => evalPiecewise(x, [[0.5,100],[1,82],[3,45],[6,15],[9,0]]) },
+  { id: 'photo_quality_gap_score', g: 'Listing Quality', n: 'Cover & top-5 photo gap (0-100)', u: '', min: 0, max: 100, factorId: 'photo_quality_gap_score', toSeverity: x => evalPiecewise(x, [[0,0],[25,22],[50,50],[75,78],[100,100]]) },
+  { id: 'missing_core_amenities_count', g: 'Listing Quality', n: 'Missing search-filter amenities', u: '', min: 0, max: 15, factorId: 'missing_core_amenities_count', toSeverity: x => evalPiecewise(x, [[0,0],[1,22],[2,48],[3,72],[5,100]]) },
+  { id: 'photo_count', g: 'Listing Quality', n: 'Total listing photos', u: '', min: 0, max: 100, factorId: 'photo_count', toSeverity: x => evalPiecewise(x, [[4,100],[7,75],[12,42],[18,15],[25,0]]) },
+  { id: 'listing_copy_completeness_pct', g: 'Listing Quality', n: 'Title & description completeness', u: '%', min: 0, max: 100, factorId: 'listing_copy_completeness_pct', toSeverity: x => evalPiecewise(x, [[35,100],[60,52],[80,20],[95,0]]) },
+  { id: 'star_rating', g: 'Guest Satisfaction', n: 'Overall Airbnb star rating', u: '', min: 1, max: 5, factorId: 'overall_rating', toSeverity: x => evalPiecewise(x, [[4.25,100],[4.5,80],[4.65,55],[4.75,30],[4.85,12],[4.92,0]]) },
+  { id: 'lowest_subrating', g: 'Guest Satisfaction', n: 'Lowest category sub-rating', u: '', min: 1, max: 5, factorId: 'lowest_subrating', toSeverity: x => evalPiecewise(x, [[4.15,100],[4.4,78],[4.6,48],[4.75,20],[4.9,0]]) },
+  { id: 'recent_low_review_count_90d', g: 'Guest Satisfaction', n: 'Low reviews (<=3*) in last 90d', u: '', min: 0, max: 20, factorId: 'recent_low_review_count_90d', toSeverity: x => evalPiecewise(x, [[0,0],[1,38],[2,72],[3,100]]) },
+  { id: 'total_review_count', g: 'Guest Satisfaction', n: 'Total public reviews', u: '', min: 0, max: 1000, factorId: 'total_review_count', toSeverity: x => evalPiecewise(x, [[0,85],[3,58],[8,30],[15,12],[30,0]]) },
+  { id: 'revpar_index_pct', g: 'Revenue Performance', n: 'RevPAR index vs market (100=par)', u: '%', min: 0, max: 300, factorId: 'revpar_index_pct', toSeverity: x => evalPiecewise(x, [[50,100],[70,68],[85,36],[95,14],[105,0]]) },
+  { id: 'forward_30d_pace_gap_pct', g: 'Revenue Performance', n: 'Next-30d occupancy lag vs market', u: 'pp', min: -50, max: 100, factorId: 'forward_30d_pace_gap_pct', toSeverity: x => evalPiecewise(x, [[0,0],[10,24],[20,55],[35,95],[45,100]]) },
+  { id: 'forward_60d_pace_gap_pct', g: 'Revenue Performance', n: 'Next-60d occupancy lag vs market', u: 'pp', min: -50, max: 100, factorId: 'forward_60d_pace_gap_pct', toSeverity: x => evalPiecewise(x, [[0,0],[10,20],[20,48],[35,90],[50,100]]) },
+  { id: 'weekend_adr_capture_ratio', g: 'Revenue Performance', n: 'Weekend / weekday ADR ratio', u: 'x', min: 0.5, max: 3.0, factorId: 'weekend_adr_capture_ratio', toSeverity: x => evalPiecewise(x, [[0.95,85],[1.05,45],[1.15,18],[1.25,0]]) }
+];
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL = { Low: '#EBD088', Moderate: '#C9A659', Elevated: '#E09132', Critical: '#D9534F' };
+const colOf = n => COL[bandOf(n)], one = n => n.toFixed(1);
+const byId = Object.fromEntries(PILLARS.map(p => [p.id, p]));
+
+/* Logo: the vector mark is always there. The local PNG replaces it when available. */
+const LOGO = 'assets/revande-logo-gold.png';
+for (const el of $$('.lock')) {
+  el.innerHTML = '<span class="mk"><svg viewBox="0 0 1220 684" aria-hidden="true"><use href="#mark"/></svg><img alt="" width="305" height="171" hidden></span><span><b>Revande</b><i>Virtuosos of Price</i></span>';
+  const img = el.querySelector('img'), svg = el.querySelector('svg');
+  img.onload = () => { img.hidden = false; svg.style.display = 'none'; };
+  img.onerror = () => { img.remove(); svg.style.display = ''; };
+  img.src = LOGO;
+}
+
+/* The dial, shared by the hero and the scorecard. Units: 1000 wide, centre (500,500). */
+function dial(svg, { r = 470, len = 26, bands, small }) {
+  const NS = 'http://www.w3.org/2000/svg', C = 500;
+  svg.setAttribute('viewBox', '0 0 1000 ' + (small ? 524 : 512));
+  const at = (n, q) => { const t = Math.PI * (1 - n / 100); return [C + q * Math.cos(t), C - q * Math.sin(t)]; };
+  const mk = (tag, a, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.append(e); return e; };
+  const arc = (q, a, b) => { const [x, y] = at(a, q), [X, Y] = at(b, q); return `M${x} ${y}A${q} ${q} 0 0 1 ${X} ${Y}`; };
+  svg.innerHTML = '';
+  mk('path', { d: arc(r, 0, 100), fill: 'none', stroke: '#C9A659', 'stroke-opacity': .35, 'stroke-width': small ? 2 : 1 });
+  const range = mk('path', { fill: 'none', stroke: '#F3EFE6', 'stroke-opacity': .5, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  const ticks = [], N = small ? 100 : 200;
+  for (let i = 0; i <= N; i++) {
+    const n = i / N * 100, big = n % 25 === 0, mid = n % 5 === 0, l = big ? len * 2.1 : mid ? len * 1.35 : len * .8;
+    ticks.push({ n, l, el: mk('line', { stroke: colOf(Math.min(n, 99.9)), 'stroke-width': (big ? 2.4 : 1.3) * (small ? 2.2 : 1), 'stroke-linecap': 'round' }) });
+  }
+  const put = (t, l) => { const [a, b] = at(t.n, r - 8), [c, d] = at(t.n, r - 8 - l); t.el.setAttribute('x1', a); t.el.setAttribute('y1', b); t.el.setAttribute('x2', c); t.el.setAttribute('y2', d); };
+  ticks.forEach(t => put(t, t.l));
+  if (bands) [['Low', 12.5], ['Moderate', 37.5], ['Elevated', 62.5], ['Critical', 87.5]].forEach(([w, n]) => {
+    const [x, y] = at(n, r + 17); const e = mk('text', { x, y, fill: COL[w], 'font-size': 13, 'font-family': 'Inter,sans-serif', 'text-anchor': 'middle', transform: `rotate(${(n - 50) * 1.8} ${x} ${y})` }); e.textContent = w; });
+  const ghost = mk('circle', { r: 11, fill: '#0B0E14', stroke: '#F3EFE6', 'stroke-width': 3, opacity: 0 });
+  const halo = mk('circle', { r: 26, opacity: 0 }), node = mk('circle', { r: 12, opacity: 0 });
+  return {
+    ticks, put,
+    lit(v) { ticks.forEach(t => t.el.setAttribute('stroke-opacity', t.n <= v ? 1 : .2)); },
+    node(v) { const [x, y] = at(v, r), c = colOf(v); for (const e of [halo, node]) { e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('fill', c); } node.setAttribute('opacity', 1); halo.setAttribute('opacity', .22); },
+    ghost(v) { if (v == null) return ghost.setAttribute('opacity', 0); const [x, y] = at(v, r); ghost.setAttribute('cx', x); ghost.setAttribute('cy', y); ghost.setAttribute('opacity', .9); },
+    range(a, b) { range.setAttribute('d', b - a > .5 ? arc(r + 14, a, b) : ''); },
+    off() { node.setAttribute('opacity', 0); halo.setAttribute('opacity', 0); }
+  };
+}
+const tween = (ms, f, done) => { if (calm) { f(1); done && done(); return () => {}; } let id, t0; const go = t => { t0 ??= t; const k = Math.min(1, (t - t0) / ms); f(1 - (1 - k) ** 4); k < 1 ? id = requestAnimationFrame(go) : done && done(); }; id = requestAnimationFrame(go); return () => cancelAnimationFrame(id); };
+
+/* Hero: ticks sweep in once, then lean toward the pointer. */
+{
+  const svg = $('#heroDial'), d = dial(svg, { r: 474, len: 13, bands: true });
+  tween(1700, k => d.ticks.forEach(t => { const z = Math.max(0, Math.min(1, (k * 118 - t.n) / 18)); t.el.setAttribute('stroke-opacity', .12 + .88 * z); d.put(t, t.l * (.2 + .8 * z)); }));
+  if (!calm && matchMedia('(hover:hover)').matches) {
+    let target = null, cur = 50, amp = 0, run = false;
+    const step = () => {
+      amp += ((target == null ? 0 : 1) - amp) * .1; if (target != null) cur += (target - cur) * .14;
+      for (const t of d.ticks) d.put(t, t.l + 34 * amp * Math.exp(-(((t.n - cur) / 4.2) ** 2)));
+      if (amp > .004 || target != null) requestAnimationFrame(step); else run = false;
+    };
+    const area = $('.hero');
+    area.addEventListener('pointermove', e => {
+      const b = svg.getBoundingClientRect(), s = b.width / 1000, a = Math.atan2(b.top + 500 * s - e.clientY, e.clientX - b.left - 500 * s);
+      target = a < -.35 ? null : Math.max(0, Math.min(100, 100 * (1 - a / Math.PI)));
+      if (!run) { run = true; requestAnimationFrame(step); }
+    });
+    area.addEventListener('pointerleave', () => target = null);
+  }
+}
+
+/* Factor grid */
+const ICON = {
+  pricing: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>', conversion: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15h3"/>', listing: '<rect x="3" y="4.5" width="18" height="15" rx="1.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17l5-4.5 3.5 3 4-4.5 4.500 5"/>',
+  trust: '<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900-4.300-4.100 5.900-.800z"/>', revenue: '<path d="M3.500 20.500h17M4.500 16l4.500-5 4 3 6.500-8M15 6h4.500v4.500"/>' };
+const BLURB = {
+  pricing: 'Whether your nightly rate, cleaning fee and peak dates line up with the homes guests compare you to.',
+  conversion: 'How many people who open your listing book it, and how much waiting or approval stands in the way.',
+  calendar: 'Minimum stays, notice cutoffs and stranded gaps that remove you from searches you could have won.',
+  listing: 'Your cover photo, gallery, title and filters: everything that decides whether a guest clicks.',
+  trust: 'Your star rating, weakest sub-rating and any low review a guest will read before paying.',
+  revenue: 'How full the next 14 to 60 days are, and whether weekends earn more than weekdays.' };
+$('#six').innerHTML = PILLARS.map(p => `<li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[p.id]}</svg></span><b>${Math.round(p.w * 100)}%<small>of score</small></b><h3>${p.name}</h3><p>${BLURB[p.id]}</p></li>`).join('');
+
+/* Live model demo */
+const demo = () => {
+  const a = +$('#d1').value, b = +$('#d2').value, S = Object.fromEntries(PILLARS.map(p => [p.id, 5])); S.pricing = a; S.conversion = b;
+  const r = combine(S), avg = PILLARS.reduce((t, p) => t + p.w * S[p.id], 0), parts = [avg, r.B - avg, r.nis - r.B];
+  $('#o1').value = a; $('#o2').value = b; $('#d1').style.setProperty('--p', a + '%'); $('#d2').style.setProperty('--p', b + '%');
+  parts.forEach((v, i) => { $('#b' + (i + 1)).style.width = v + '%'; $('#k' + (i + 1)).textContent = (i ? '+' : '') + one(v); });
+  $('#k4').textContent = one(r.nis);
+};
+$('#d1').oninput = $('#d2').oninput = demo; demo();
+$('#srcCode').textContent = $('#nis-engine').textContent.trim();
+
+/* ── State ── */
+const S0 = () => ({ view: 'home', answers: {}, trail: [], at: null, exact: {}, picks: [], sample: false, patch: false });
+let st = S0(), saved = null, showAll = false;
+const SAMPLE = { pricing: 3, 'pricing+': 1, conversion: 1, 'conversion+': 2, calendar: 2, 'calendar+': 1, listing: 1, 'listing+': 1, trust: 1, 'trust+': 1, revenue: 2, 'revenue+': 2 };
+const flagged = id => st.answers[id] != null && st.answers[id] !== 'skip' && st.answers[id] > 0;
+const missing = () => PILLARS.flatMap(p => st.answers[p.id] === 'skip' || st.answers[p.id] == null ? [p.id] : flagged(p.id) && (st.answers[p.id + '+'] == null || st.answers[p.id + '+'] === 'skip') ? [p.id + '+'] : []);
+function nextOf(step) {
+  const fu = step.endsWith('+'), id = step.replace('+', '');
+  if (!fu && flagged(id)) return id + '+';
+  if (st.patch) return st.queue.shift() || null;
+  const i = PILLARS.findIndex(p => p.id === id); return PILLARS[i + 1]?.id || null;
+}
+
+function view(v) {
+  st.view = v; document.body.dataset.view = v;
+  $('#home').hidden = v !== 'home'; $('#focus').hidden = v !== 'focus'; $('#card').hidden = v !== 'card';
+  if (v === 'home') $$('.startLabel').forEach(e => e.textContent = st.at && !st.sample ? 'Resume Your Check' : 'Start 45-Second Focus Check');
+}
+
+/* ── Focus mode ── */
+let busy = false;
+function slideHTML(step) {
+  const fu = step.endsWith('+'), id = step.replace('+', ''), q = Q[id], p = byId[id], n = PILLARS.indexOf(p) + 1, cur = st.answers[step];
+  $('#stepLine').textContent = `Step ${n}${fu ? 'B' : ''} of 6 - ${p.step}`;
+  const pc = (n - 1 + (fu ? .55 : .1)) / 6; $('#hair i').style.transform = `scaleX(${pc})`; $('#hair').setAttribute('aria-valuenow', Math.round(pc * 100));
+  return `<p class="eyebrow">${p.step}${fu ? ' | Precision follow-up' : ''}</p><h2 id="qh" tabindex="-1">${fu ? q.fq : q.q}</h2><p class="hint">${fu ? q.fhint : q.hint}</p>
+  <div class="opts" role="group" aria-labelledby="qh">${(fu ? q.f : q.a).map((o, i) => `<button class="opt${cur === i ? ' on' : ''}" data-i="${i}" aria-pressed="${cur === i}"><kbd aria-hidden="true">${i + 1}</kbd><span><b>${o.t}</b><span>${o.d}</span></span></button>`).join('')}</div>
+  <div class="under">${st.trail.length ? '<button id="back">Back</button>' : ''}<button id="skip">Not sure - Skip<kbd aria-hidden="true">S</kbd></button></div>`;
+}
+async function show(step, dir) {
+  const el = $('#slide'), opt = { duration: 190, easing: 'ease-in', fill: 'forwards' };
+  if (dir && !calm) await el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-36 * dir}px)` }], opt).finished;
+  st.at = step; el.innerHTML = slideHTML(step); $('#focus').scrollTop = 0;
+  el.getAnimations().forEach(a => a.cancel());
+  if (!calm) el.animate([{ opacity: 0, transform: `translateX(${44 * (dir || 0)}px) translateY(${dir ? 0 : 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  $('#qh').focus({ preventScroll: true });
+  busy = false;
+}
+async function answer(v) {
+  if (busy || st.view !== 'focus') return; busy = true;
+  const step = st.at, id = step.replace('+', '');
+  if (st.answers[step] !== v && !step.endsWith('+')) delete st.answers[id + '+'];
+  st.answers[step] = v; st.picks = [];
+  if (v !== 'skip') { $$('.opt').forEach((b, i) => { b.classList.toggle('on', i === v); b.setAttribute('aria-pressed', i === v); }); if (!calm) await new Promise(r => setTimeout(r, 170)); }
+  const next = nextOf(step);
+  if (next) { st.trail.push(step); return show(next, 1); }
+  $('#hair i').style.transform = 'scaleX(1)';
+  if (!calm) await $('#slide').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished;
+  busy = false; st.trail = []; st.at = null; st.patch = false; openCard();
+}
+function back() { if (busy || !st.trail.length) return; busy = true; const s = st.trail.pop(); if (st.patch && !st.at.endsWith('+')) st.queue.unshift(st.at); show(s, -1); }
+function begin(step) { view('focus'); scrollTo(0, 0); busy = true; $('#slide').getAnimations().forEach(a => a.cancel()); show(step, 0); if (!calm) $('#focus').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); }
+$('#focus').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) answer(+o.dataset.i); else if (e.target.closest('#skip')) answer('skip'); else if (e.target.closest('#back')) back(); });
+$('#exit').onclick = leave;
+function leave() { if (busy) return; if (st.patch) { st.patch = false; st.at = null; st.trail = []; return openCard(); } view('home'); scrollTo(0, 0); }
+addEventListener('keydown', e => {
+  if (st.view !== 'focus' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { if (e.key === 'Escape') leave(); return; }
+  if (/^[1-4]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+  else if (e.key.toLowerCase() === 's') { e.preventDefault(); answer('skip'); }
+  else if (e.key === 'Backspace') { e.preventDefault(); back(); }
+  else if (e.key === 'Escape') leave();
+});
+
+function go(w) {
+  if (w === 'sample') { saved = st.sample ? saved : st; st = { ...S0(), answers: { ...SAMPLE }, sample: true }; return openCard(); }
+  if (st.sample) { st = saved || S0(); saved = null; }
+  if (w === 'fresh' || !st.at) { if (w !== 'fresh' || !st.at) st = S0(); }
+  begin(st.at || 'pricing');
+}
+$$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$$('.retake').forEach(b => b.onclick = () => { st = S0(); saved = null; begin('pricing'); });
+$('#fill').onclick = () => { const m = missing(); if (!m.length) return; st.patch = true; st.queue = m.slice(1); st.trail = []; begin(m[0]); };
+$('#burger').onclick = e => { const o = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
+
+/* ── Scorecard ── */
+const cd = dial($('#cardDial'), { r: 456, len: 30, small: true });
+let shown = 0, stop = () => {};
+const chosen = () => FIXES.filter(x => st.picks.includes(x.f));
+function openCard() { view('card'); scrollTo(0, 0); showAll = false; shown = 0; paint(true); $('#ctitle').focus({ preventScroll: true }); if (!calm) $$('.ctitle,.board>*').forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i * 110, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' })); }
+const TRAPTXT = {
+  0: 'The price gives a guest a reason to hesitate, and the booking step gives them a reason to leave.',
+  1: 'Rates and pace are off together, so nights either sell too cheaply or sit unsold.',
+  2: 'Stay rules strand short gaps in the same weeks you need the nights filled.',
+  3: 'The photos undersell the place and the reviews confirm the doubt.' };
+
+function paint(first) {
+  const now = scoreNIS(readings(st.answers, st.exact)), list = fixList(st.answers, st.exact);
+  st.picks = st.picks.filter(f => list.some(x => x.f === f));
+  const after = st.picks.length ? scoreNIS(readings(st.answers, st.exact, chosen())) : now;
+  const blank = now.nis == null, v = blank ? 0 : after.nis, band = blank ? 'No score yet' : bandOf(after.nis);
+  $('#sampleNote').hidden = !st.sample;
+  const lead = PILLARS.filter(p => now.S[p.id] != null).sort((a, b) => b.w * now.S[b.id] - a.w * now.S[a.id])[0];
+  $('#ctitle').textContent = blank ? 'Answer at Least One Question to Get a Score' : now.nis < 25 ? 'Low Negative Impact. Little Is Holding You Back.' : `${bandOf(now.nis)} Negative Impact, Led by ${lead.name}`;
+
+  stop(); const from = shown;
+  const draw = n => { const c = colOf(n); cd.lit(blank ? -1 : n); blank ? cd.off() : cd.node(n); shown = n; const [i, d] = one(n).split('.'); $('#num').innerHTML = blank ? '&ndash;' : `${i}<sup>.${d}</sup>`; $('#num').style.color = blank ? 'var(--mute)' : c; };
+  draw(from); stop = tween(first ? 1900 : 750, k => draw(from + (v - from) * k));
+  cd.range(after.min, after.max); cd.ghost(st.picks.length ? now.nis : null);
+  $('#cardDial').setAttribute('aria-label', blank ? 'No score yet' : `Negative Impact Score ${one(after.nis)} out of 100, ${band}`);
+  $('#bnd').textContent = blank ? band : band + ' negative impact'; $('#bnd').style.color = blank ? '' : colOf(v);
+  $('#proj').innerHTML = st.picks.length ? `Projected, down from <b>${one(now.nis)}</b> with ${st.picks.length} ${st.picks.length > 1 ? 'fixes' : 'fix'}` : '';
+  $('#miniNum').textContent = blank ? '' : st.picks.length ? `${one(now.nis)} → ${one(after.nis)}` : one(now.nis); $('#miniNum').style.color = colOf(v);
+
+  const [sg, st2] = pricingSignal(st.answers, st.exact), dd = (el, a, b) => { el.textContent = a; const s = document.createElement('span'); s.textContent = b; el.append(s); };
+  dd($('#sig'), sg, st2);
+  const wide = after.max - after.min > .05; $('#rangeBox').hidden = !wide;
+  if (wide) dd($('#rng'), `${one(after.min)} to ${one(after.max)}`, 'What is left unanswered could put you anywhere in here. The pale arc shows it.');
+  dd($('#conf'), blank ? 'None yet' : tierOf(now.coverage), `${Math.round(now.coverage * 100)}% of the model is answered. Based on what you reported.`);
+  $('#fill').hidden = !missing().length || st.sample;
+  $('#fill').textContent = missing().length > 1 ? `Answer ${missing().length} skipped questions` : 'Answer the skipped question';
+
+  $('#traps').hidden = !after.traps.length;
+  $('#trapList').innerHTML = after.traps.map(t => `<li><b>${t.name}</b><em>+${t.adds < .05 ? '<0.1' : one(t.adds)}</em><p>${TRAPTXT[TRAPS.findIndex(x => x.name === t.name)]}</p></li>`).join('');
+
+  const rows = showAll ? list : list.slice(0, 5);
+  $('#fixes').innerHTML = rows.map(x => `<label><input type="checkbox" id="fx-${x.f}" data-f="${x.f}"${st.picks.includes(x.f) ? ' checked' : ''}><span><b>${x.t}</b><p>${x.d}</p></span><span class="dr">−${one(x.drop)}<small>${x.e}</small></span></label>`).join('');
+  $('#more').hidden = list.length <= 5; $('#more').textContent = showAll ? 'Show the top five' : `Show ${list.length - 5} more`;
+  $('#fixSub').textContent = blank ? 'Your fixes appear here once you answer a question.' : list.length ? 'Tick a fix to see where your score would land.' : 'Nothing you answered needs fixing right now. Check again when your season changes.';
+  $('#fixFine').hidden = !list.length;
+  const qw = list.filter(x => x.e === 'Quick Win').map(x => x.f), allq = qw.length && qw.every(f => st.picks.includes(f));
+  $('#quick').hidden = !qw.length; $('#quick').textContent = allq ? 'Clear ticks' : 'Tick all quick wins'; $('#quick').onclick = () => { st.picks = allq ? [] : [...new Set([...st.picks, ...qw])]; paint(); };
+
+  const open = $$('.pl[open]').map(e => e.dataset.p), F = readings(st.answers, st.exact, chosen());
+  $('#pillars').innerHTML = PILLARS.map(p => {
+    const a = now.S[p.id], b = after.S[p.id];
+    return `<details class="pl" data-p="${p.id}"${open.includes(p.id) ? ' open' : ''}><summary><span><b>${p.name}</b><small>${Math.round(p.w * 100)}% weight</small></span><span class="v" style="color:${a == null ? 'var(--mute)' : colOf(b)}">${a == null ? 'Skipped' : Math.round(b)}</span>
+    <span class="track${a == null ? ' none' : ''}">${a == null ? '' : `<i class="was" style="background:${colOf(a)};transform:scaleX(${a / 100})"></i><i data-to="${b / 100}" style="background:${colOf(b)};transform:scaleX(${first ? 0 : a / 100})"></i>`}</span></summary>
+    <ul>${p.factors.map(f => { const r = F[f.id]; return `<li><span>${f.name}</span><span>${!r ? 'Not answered' : Math.round(r.v) + (r.exact ? ', exact' : r.soft ? ', estimated' : '')}</span></li>`; }).join('')}</ul></details>`;
+  }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.track i[data-to]').forEach(i => i.style.transform = `scaleX(${i.dataset.to})`)));
+}
+$('#fixes').onchange = e => { const f = e.target.dataset.f; st.picks = e.target.checked ? [...st.picks, f] : st.picks.filter(x => x !== f); paint(); $('#fx-' + f)?.focus({ preventScroll: true }); };
+$('#more').onclick = () => { showAll = !showAll; paint(); };
+{ const io = new IntersectionObserver(([e]) => $('#mini').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)); io.observe($('.num')); }
+
+/* ── Copy, download, exact signals ── */
+let tt; const toast = m => { $('#toast').textContent = m; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2600); };
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); return true; } catch {}
+  const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; ($('#drawer').open ? $('#drawer') : document.body).append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); toast(ok ? msg : 'Your browser blocked copying'); return ok;
+}
+const DISC = $('.note p').textContent;
+function report() {
+  const now = scoreNIS(readings(st.answers, st.exact)), F = readings(st.answers, st.exact), after = st.picks.length ? scoreNIS(readings(st.answers, st.exact, chosen())) : null, r2 = n => n == null ? null : Math.round(n * 100) / 100;
+  const said = {}; for (const p of PILLARS) for (const k of [p.id, p.id + '+']) { const a = st.answers[k]; if (a != null) said[k.replace('+', '_follow_up')] = a === 'skip' ? 'skipped' : (k.endsWith('+') ? Q[p.id].f : Q[p.id].a)[a].d; }
+  return { model: 'Revande Negative Impact Score', disclosure: DISC, sample: st.sample, generated_at: new Date().toISOString(), nis: r2(now.nis), nis_min: r2(now.min), nis_max: r2(now.max), band: now.nis == null ? null : bandOf(now.nis), confidence: now.nis == null ? null : tierOf(now.coverage), coverage: r2(now.coverage), pricing_signal: pricingSignal(st.answers, st.exact)[0],
+    pillars: PILLARS.map(p => ({ id: p.id, name: p.name, weight: p.w, severity: r2(now.S[p.id]), factors: p.factors.map(f => ({ id: f.id, weight: f.u, severity: F[f.id] ? r2(F[f.id].v) : null })) })),
+    traps: now.traps.map(t => ({ name: t.name, adds: r2(t.adds) })), fixes: fixList(st.answers, st.exact).map(x => ({ title: x.t, effort: x.e, delta_nis: -r2(x.drop), selected: st.picks.includes(x.f) })), projected_nis: after && r2(after.nis), answers: said, exact_signals: st.exact };
+}
+$('#copySum').onclick = () => {
+  const r = report(); if (r.nis == null) return toast('Answer a question first');
+  copy([`${r.model}${r.sample ? ' (sample)' : ''}: ${one(r.nis)} / 100, ${r.band} negative impact`, r.nis_max - r.nis_min > .05 ? `Possible range: ${one(r.nis_min)} to ${one(r.nis_max)}` : '', `Confidence: ${r.confidence}. Pricing signal: ${r.pricing_signal}.`, '',
+    ...r.pillars.map(p => `${p.name}: ${p.severity == null ? 'skipped' : Math.round(p.severity)}`), '', 'What to fix first:', ...r.fixes.slice(0, 5).map((f, i) => `${i + 1}. ${f.title} (${one(f.delta_nis)}, ${f.effort})`), r.projected_nis != null ? `\nProjected with the ticked fixes: ${one(r.projected_nis)}` : '', '', DISC].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n'), 'Summary copied');
+};
+$('#dlJson').onclick = () => {
+  const data = JSON.stringify(report(), null, 2), filename = 'revande-nis-scorecard.json';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Scorecard downloaded');
+};
+$('#copySrc').onclick = () => copy($('#nis-engine').textContent.trim() + '\n\n' + $('#nis-content').textContent.trim(), 'Engine source copied');
+
+{ let g = ''; $('#sigs').innerHTML = SIGNALS.map(s => `${s.g !== g ? `<h3>${g = s.g}</h3>` : ''}<div class="sg"><label for="s-${s.id}">${s.n}</label><span class="in">${s.u === '$' ? '$' : ''}<input id="s-${s.id}" data-s="${s.id}" type="text" inputmode="decimal" autocomplete="off">${s.u && s.u !== '$' ? s.u : ''}</span><span class="er" id="e-${s.id}" hidden></span></div>`).join(''); }
+const setSig = (s, raw) => {
+  const t = String(raw).trim().replace(/[$,%\s]/g, ''), n = t === '' ? null : Number(t);
+  const bad = n != null && (!Number.isFinite(n) || n < s.min || n > s.max);
+  if (n == null || bad) delete st.exact[s.id]; else st.exact[s.id] = n;
+  const e = $('#e-' + s.id); e.hidden = !bad; e.textContent = bad ? `Enter a number from ${s.min} to ${s.max}.` : ''; return !bad;
+};
+$('#sigs').oninput = e => { setSig(SIGNALS.find(s => s.id === e.target.dataset.s), e.target.value); paint(); };
+$('#tune').onclick = () => { SIGNALS.forEach(s => { $('#s-' + s.id).value = st.exact[s.id] ?? ''; $('#e-' + s.id).hidden = true; }); $('#csvMsg').textContent = ''; $('#drawer').showModal(); };
+$('#dclose').onclick = () => $('#drawer').close(); $('#drawer').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
+$('#sigClear').onclick = () => { st.exact = {}; SIGNALS.forEach(s => { $('#s-' + s.id).value = ''; $('#e-' + s.id).hidden = true; }); $('#csvMsg').textContent = 'All exact signals cleared.'; paint(); };
+$('#csvTpl').onclick = () => copy('signal,value\n' + SIGNALS.map(s => s.id + ',').join('\n'), 'Template copied');
+$('#csvGo').onclick = () => {
+  let ok = 0; const no = [];
+  for (const line of $('#csv').value.split(/\r?\n/)) {
+    const m = line.match(/^\s*"?([\w -]+?)"?\s*[,;\t]\s*"?(.*?)"?\s*$/); if (!line.trim() || (m && /^signal$/i.test(m[1]))) continue;
+    const s = m && SIGNALS.find(x => x.id === m[1].trim().toLowerCase().replace(/[ -]+/g, '_')); if (s && m[2].trim() === '') continue;
+    if (s && setSig(s, m[2])) { $('#s-' + s.id).value = st.exact[s.id]; ok++; } else no.push(line.trim().slice(0, 60));
+  }
+  $('#csvMsg').textContent = `${ok} ${ok === 1 ? 'signal' : 'signals'} applied.` + (no.length ? `\nNot recognised or out of range:\n${no.slice(0, 6).join('\n')}` : ''); paint();
+};
+$('#csvFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; $('#csv').value = (await f.text()).slice(0, 20000); $('#csvGo').click(); e.target.value = ''; };
+
+view('home');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Secrets & local credentials (never commit)
+.env
+.env.*
+*.key
+firecrawl.key
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging & build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+*.tar.gz
+.venv/
+venv/
+node_modules/
+.qa_screenshots/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

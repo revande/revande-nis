@@ -1,0 +1,5 @@
+listing_id,listing_name,adr_vs_comp_pct,cleaning_fee_share_pct,early_sellout_underpricing_gap_days,conversion_rate_vs_market_ratio,min_stay_excess_nights,orphan_gap_nights_pct,photo_quality_gap_score,overall_rating,revpar_index_pct
+SYNTH-001,Illustrative Fully-Booked Underpriced Cabin,-28,10,45,1.15,0,3,15,4.94,78
+SYNTH-002,Illustrative Overpriced Luxury Villa,32,30,0,0.42,2,14,25,4.82,64
+SYNTH-003,Illustrative Restricted-Calendar Condo,4,14,0,0.78,3.5,22,20,4.89,72
+SYNTH-004,Illustrative Healthy Market Loft,3,11,0,1.12,0,1.5,8,4.95,112

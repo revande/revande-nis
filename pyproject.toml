@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revande-nis"
+version = "1.1.0"
+description = "Revande Negative Impact Score (NIS) — Open-source diagnostic algorithm scoring factors potentially hurting Airbnb listing visibility, conversion, and revenue."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Revande", email = "hello@revande.com"}
+]
+keywords = ["airbnb", "short-term-rental", "revenue-management", "diagnostic", "revpar", "pricing", "shapley", "mcp", "ai-agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "hypothesis>=6.100"]
+proofs = ["z3-solver>=4.12", "sympy>=1.12", "hypothesis>=6.100", "pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://revande.com/airbnb-listing-audit"
+Repository = "https://github.com/revande/revande-nis"
+Issues = "https://github.com/revande/revande-nis/issues"
+Documentation = "https://github.com/revande/revande-nis#readme"
+
+[project.scripts]
+revande-nis = "revande_nis.cli:main"
+revande-nis-mcp = "revande_nis.mcp_server:main"
+revande-nis-activate = "revande_nis.activator:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+revande_nis = ["py.typed", "data/*.json", "data/*.png", "data/*.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activate Revande NIS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-style='italic' font-size='24' text-anchor='middle' fill='%23C9A96E'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --obsidian:#09090B; --graphite:#111115; --gold:#C9A96E; --champagne:#E5D3B3;
+  --ivory:#F4F1EA; --zinc:#A1A1AA; --emerald:#34D399; --alert:#F0A08C;
+  --line:rgba(201,169,110,.18); --line-soft:rgba(244,241,234,.09);
+  --serif:Georgia,Gelasio,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--obsidian);color:var(--ivory);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold);text-underline-offset:4px;text-decoration-color:rgba(201,169,110,.4)}
+a:hover{color:var(--champagne)}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px;border-radius:2px}
+h1:focus,h2:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Stage grid background */
+.stage{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px) 50% 0/40px 40px;
+  -webkit-mask:linear-gradient(#000,transparent 62%);mask:linear-gradient(#000,transparent 62%)}
+.string{display:block;width:100%;height:36px;overflow:visible}
+.string path{fill:none;stroke-width:1.25;vector-effect:non-scaling-stroke}
+.count{margin:0;text-align:center;font-size:13px;color:var(--zinc)}
+
+main{display:grid;place-items:center;padding:28px 16px}
+.card{position:relative;width:100%;max-width:560px;background:var(--graphite);border:1px solid var(--line);border-radius:3px;box-shadow:0 40px 90px -40px #000}
+.step{padding:clamp(28px,6vw,48px)}
+
+.mark{display:grid;place-items:center}
+.mark>*{grid-area:1/1}
+.mark img{max-width:100%;height:100%;object-fit:contain;opacity:0}
+.mark.official img{opacity:1}
+.mark.official svg{visibility:hidden}
+.mark svg{height:100%;fill:var(--gold)}
+
+h1{font:400 clamp(30px,6.4vw,38px)/1.14 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+h2{font:400 clamp(25px,5vw,29px)/1.2 var(--serif);letter-spacing:-.008em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--gold);border-radius:2px;background:var(--gold);color:#09090B;font-weight:600;transition:background .18s,border-color .18s}
+.btn:hover{background:var(--champagne);border-color:var(--champagne)}
+.btn svg,.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn[aria-disabled=true]{background:transparent;color:var(--champagne);border-color:var(--line);cursor:progress}
+.quiet{min-height:44px;padding:0 8px;border:0;background:none;color:var(--zinc);display:inline-flex;align-items:center;gap:8px}
+.quiet:hover{color:var(--ivory)}
+.error{color:var(--alert);font-size:15px}
+
+.preview{position:fixed;left:12px;bottom:12px;z-index:2;padding:6px 10px;font-size:13px;color:var(--zinc);background:var(--graphite);border:1px dashed var(--line);border-radius:2px;margin:0}
+footer{padding:0 20px 24px;text-align:center;font-size:13px;color:#8b8b94}
+footer p{max-width:62ch;margin:auto;text-wrap:balance}
+@media(max-width:760px){.preview{position:static;justify-self:center;margin:0 16px 14px;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header>
+    <svg class="string" id="string" aria-hidden="true">
+      <defs><clipPath id="lit"><rect id="litRect" x="0" y="-20" width="0" height="80"/></clipPath></defs>
+      <path id="track" stroke="rgba(244,241,234,.13)"/>
+      <path id="gold" stroke="#C9A96E" clip-path="url(#lit)"/>
+      <circle id="finger" r="3" fill="#E5D3B3"/>
+    </svg>
+    <p class="count" id="count" role="status">Step 1 of 3</p>
+  </header>
+
+  <main>
+    <div class="card" id="card">
+
+      <!-- STEP 1 -->
+      <style>
+        #s1{text-align:center}
+        #s1 .mark{height:104px;margin-bottom:10px}
+        .word{font:400 19px/1 var(--serif);letter-spacing:.34em;margin-right:-.34em;color:var(--ivory)}
+        .pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--zinc)}
+        .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+        .pill:is(.ok,.ready,.active,.activated,.verified,.success,.unlocked)::before{background:var(--emerald)}
+        #s1 h1{margin:34px 0 14px}
+        #s1 .lede{color:var(--zinc);font-size:17px;max-width:42ch;margin:0 auto 32px;text-wrap:pretty}
+      </style>
+      <section class="step" id="s1" aria-labelledby="h1">
+        <div class="mark" id="mark">
+          <svg viewBox="0 0 200 121" aria-hidden="true"><path fill-rule="evenodd" d="M67.8 109.7C67.5 109.3 67.7 107.7 68.8 104.6C69.0 103.7 69.5 102.2 69.8 101.2C70.1 100.2 70.5 99.0 70.6 98.6C70.8 98.2 71.1 97.2 71.3 96.5C71.5 95.8 71.9 94.8 72.1 94.3C73.1 91.8 72.6 90.6 71.0 91.7C70.4 92.1 68.8 92.6 64.8 93.6C64.1 93.8 63.0 94.1 62.2 94.3C61.4 94.5 60.2 94.8 59.5 94.9C58.8 95.0 57.8 95.3 57.4 95.4C57.0 95.6 56.2 95.9 55.6 96.0C55.0 96.1 53.8 96.3 52.9 96.6C49.6 97.4 47.4 97.9 45.9 98.0C45.0 98.1 44.2 98.2 44.1 98.3C43.7 98.5 40.6 99.0 38.2 99.1C36.9 99.2 35.4 99.4 34.9 99.5C34.5 99.7 33.3 100.0 32.4 100.2C31.4 100.4 30.4 100.7 30.2 100.8C29.9 100.9 29.2 101.1 28.6 101.2C28.1 101.3 27.3 101.5 26.9 101.7C26.5 101.9 25.8 102.1 25.2 102.2C24.6 102.3 23.9 102.4 23.6 102.6C23.3 102.7 22.3 103.0 21.4 103.3C20.4 103.5 19.4 103.8 19.1 103.9C18.9 104.1 18.2 104.3 17.6 104.3C17.0 104.4 16.2 104.6 15.8 104.8C15.0 105.1 13.5 105.1 13.4 104.8C13.3 104.5 14.3 104.0 15.0 104.0C15.2 104.0 15.6 103.8 16.0 103.6C16.4 103.3 16.9 103.1 17.2 103.0C17.5 103.0 18.2 102.7 18.8 102.4C19.3 102.2 20.8 101.5 22.0 100.8C23.3 100.2 24.5 99.6 24.7 99.4C25.0 99.2 25.8 98.7 26.6 98.2C28.1 97.4 31.2 95.4 34.9 92.7C35.7 92.1 36.8 91.3 37.4 90.9C39.0 89.8 40.8 88.5 42.3 87.3C44.3 85.6 46.3 84.2 48.1 83.0C49.0 82.4 51.0 81.0 52.6 79.8C54.2 78.7 56.1 77.4 56.8 77.0C57.4 76.6 58.5 76.0 59.1 75.6C59.6 75.3 60.7 74.6 61.5 74.2C62.3 73.8 63.2 73.2 63.6 73.0C65.0 72.0 70.4 69.0 71.8 68.4C72.3 68.2 73.5 67.7 74.5 67.2C75.4 66.7 76.6 66.2 77.1 66.1C77.7 65.9 78.1 65.7 78.2 65.6C78.2 65.5 78.7 65.3 79.2 65.2C80.4 64.8 81.5 64.0 81.7 63.5C81.8 63.3 82.5 61.3 83.2 59.0C83.9 56.8 84.8 54.2 85.2 53.2C85.5 52.3 86.0 51.0 86.1 50.4C86.3 49.9 87.0 47.8 87.6 46.0C88.3 44.1 89.0 41.7 89.3 40.7C89.8 39.0 91.3 34.5 92.6 30.9C92.9 30.0 93.3 28.7 93.5 28.2C94.5 24.9 95.0 24.3 96.8 23.6C97.9 23.2 98.7 23.0 102.4 21.9C103.1 21.6 104.2 21.3 104.7 21.1C107.3 20.1 107.6 20.7 106.4 23.5C106.1 24.3 105.4 26.0 104.9 27.2C104.1 29.1 103.4 30.6 101.7 34.3C101.4 34.8 101.1 35.6 100.8 36.2C98.2 42.3 97.6 43.7 97.2 44.7C96.9 45.7 96.4 46.7 95.4 48.9C95.3 49.2 94.8 50.3 94.4 51.1C94.0 52.0 93.5 53.0 93.3 53.4C93.0 54.0 92.5 55.2 91.1 58.7C90.9 59.3 90.4 60.5 90.1 61.4C89.7 62.3 89.3 63.3 89.1 63.6C88.8 64.1 86.7 68.7 85.9 70.6C85.7 71.1 85.4 71.9 85.2 72.4C84.6 73.6 82.9 77.6 81.0 82.1C80.4 83.5 80.5 83.9 81.4 83.4C81.7 83.3 82.8 82.9 83.8 82.5C85.6 81.7 87.5 80.8 88.2 80.4C88.5 80.3 89.0 80.0 89.3 79.9C89.6 79.7 90.5 79.3 91.1 79.0C91.8 78.7 93.3 78.0 94.4 77.5C96.6 76.4 96.9 76.2 97.1 74.9C97.2 74.0 97.5 73.7 98.4 73.3C99.6 72.7 100.5 73.0 101.8 74.4C102.5 75.1 102.7 75.3 103.2 75.3C103.5 75.3 104.7 75.3 105.8 75.4C109.2 75.7 109.2 75.3 106.3 71.9C105.4 70.9 102.6 67.2 101.9 66.1C101.7 65.8 101.3 65.2 101.0 64.8C99.6 62.7 96.6 62.8 92.4 65.0C90.6 66.0 89.8 65.4 90.1 63.4C90.4 61.8 91.3 61.0 94.7 59.7C95.1 59.5 96.2 59.0 97.0 58.7C97.8 58.3 99.0 57.9 99.6 57.7C100.1 57.5 101.6 57.0 102.9 56.6C106.8 55.3 111.1 53.9 112.5 53.5C113.2 53.3 114.2 53.0 114.7 52.8C115.1 52.6 115.9 52.4 116.3 52.2C116.8 52.1 117.7 51.7 118.5 51.4C119.3 51.1 120.4 50.7 121.0 50.4C121.6 50.2 122.3 49.9 122.5 49.8C122.7 49.6 123.1 49.5 123.3 49.4C124.8 48.9 132.4 44.6 134.2 43.2C147.4 32.6 149.8 20.8 139.5 16.7C137.7 16.0 134.3 15.1 132.3 14.9C127.8 14.4 117.6 14.6 113.8 15.3C113.0 15.5 111.4 15.7 110.3 15.9C109.2 16.0 108.0 16.2 107.8 16.3C107.5 16.4 106.4 16.7 105.4 16.8C101.6 17.5 99.2 18.1 91.1 20.2C90.0 20.5 89.0 20.8 88.8 20.8C88.6 20.9 88.2 21.1 87.7 21.1C87.3 21.2 86.5 21.4 86.0 21.7C85.4 21.9 84.7 22.1 84.4 22.2C83.8 22.3 77.0 24.4 75.1 25.1C74.6 25.3 73.6 25.6 72.9 25.8C72.2 26.0 70.9 26.4 69.9 26.7C68.9 27.0 67.5 27.4 66.7 27.6C65.8 27.8 64.9 28.2 64.5 28.3C64.1 28.5 63.5 28.6 63.1 28.6C62.7 28.6 62.2 28.7 61.9 28.9C61.4 29.4 60.6 29.4 60.4 29.0C60.3 28.7 60.6 28.4 61.3 28.4C61.5 28.4 62.0 28.2 62.3 27.9C62.7 27.6 63.1 27.3 63.7 27.3C64.1 27.2 64.8 27.0 65.1 26.8C65.4 26.6 66.2 26.3 66.8 26.1C67.5 25.8 68.8 25.4 69.7 25.0C70.7 24.7 72.1 24.2 72.8 24.0C73.5 23.8 74.3 23.5 74.5 23.4C74.7 23.2 75.4 23.0 75.9 22.8C76.5 22.6 77.6 22.2 78.4 21.9C86.8 18.8 89.7 17.8 93.8 16.6C98.0 15.4 100.0 14.9 101.4 14.6C102.1 14.4 103.0 14.1 103.4 14.0C103.7 13.8 104.4 13.7 104.9 13.6C105.3 13.5 106.4 13.3 107.2 13.1C109.6 12.4 111.6 11.9 113.4 11.6C114.4 11.4 115.5 11.2 115.9 11.1C116.3 11.0 117.7 10.7 119.0 10.5C129.5 8.9 139.2 9.2 144.7 11.2C162.2 17.7 158.3 36.1 136.8 49.0C131.1 52.4 127.2 54.0 118.9 56.5C117.8 56.8 116.3 57.2 115.6 57.5C114.9 57.7 113.8 58.0 113.1 58.1C111.9 58.3 109.1 59.0 108.3 59.3C107.6 59.6 108.0 59.9 109.8 60.4C113.1 61.5 115.5 63.2 119.4 67.4C121.8 70.0 121.6 69.9 122.6 68.9C123.3 68.0 123.3 68.0 124.3 68.1C125.4 68.3 126.3 67.6 133.8 61.4C139.0 57.1 139.1 56.9 139.1 55.6C139.1 53.0 142.7 52.1 143.6 54.4C144.0 55.6 144.7 56.3 145.6 56.6C146.0 56.7 146.9 57.0 147.5 57.3C150.0 58.3 151.8 58.1 153.2 56.4C153.7 55.9 155.1 54.3 156.3 53.0C162.4 46.4 163.9 44.5 164.1 43.1C164.3 41.6 165.1 40.9 166.4 40.9C167.0 40.9 167.3 41.1 168.3 42.7C169.0 43.7 169.1 43.8 170.2 44.1C172.1 44.6 172.0 44.6 174.7 41.4C175.4 40.7 176.2 39.7 176.7 39.2C177.1 38.7 177.8 37.9 178.2 37.5C178.5 37.0 179.1 36.3 179.4 36.0C180.5 34.7 181.1 33.8 181.1 33.1C181.1 31.8 183.2 30.0 184.5 30.3C185.0 30.5 187.0 32.1 187.0 32.3C187.0 32.4 186.5 33.0 185.8 33.7C184.7 34.6 184.5 35.0 184.3 35.7C184.0 36.8 183.8 36.9 183.6 36.1C183.4 34.7 182.7 35.0 181.6 36.9C175.4 47.4 171.7 52.3 164.7 59.4C157.0 67.1 142.0 75.2 131.9 77.3C128.5 78.0 128.2 78.2 128.6 79.0C129.5 80.7 136.9 88.1 139.4 89.7C144.8 93.2 150.4 95.6 155.4 96.4C158.0 96.9 167.1 96.7 168.1 96.2C168.7 95.9 169.4 96.0 169.4 96.3C169.4 96.4 169.1 96.6 168.8 96.7C168.5 96.8 167.9 97.1 167.5 97.3C164.5 99.3 147.2 100.7 140.8 99.5C136.9 98.8 132.4 97.2 129.5 95.5C128.9 95.1 127.8 94.5 127.2 94.1C123.2 91.8 119.4 88.6 115.1 83.7C114.4 82.9 113.6 82.2 113.3 82.0C112.9 81.8 112.8 81.6 112.8 81.3C112.8 80.2 109.8 76.5 109.1 76.7C108.8 76.8 107.1 76.8 105.1 76.9C101.2 76.9 101.5 76.8 100.5 78.4C99.8 79.3 99.4 79.5 99.2 78.9C98.8 77.5 98.5 77.5 93.6 79.9C88.3 82.4 87.0 83.1 83.9 84.5C82.1 85.3 80.3 86.2 79.9 86.3C78.8 86.8 77.9 88.0 78.1 88.9C78.2 89.4 79.4 89.4 80.3 88.9C80.8 88.6 81.7 88.4 82.3 88.2C82.9 88.1 83.8 87.9 84.2 87.7C84.6 87.5 85.5 87.3 86.1 87.2C86.8 87.1 87.7 86.8 88.2 86.6C88.6 86.5 89.6 86.2 90.4 86.1C91.1 85.9 92.0 85.7 92.4 85.5C92.8 85.4 93.6 85.2 94.2 85.1C94.8 85.0 95.8 84.7 96.4 84.6C97.9 84.1 101.2 83.4 103.9 83.0C105.1 82.8 106.8 82.5 107.8 82.3C110.1 81.8 112.1 81.8 112.1 82.3C112.1 82.8 111.6 83.0 109.7 83.3C108.8 83.4 107.9 83.6 107.7 83.7C107.5 83.8 106.3 84.1 104.9 84.4C99.4 85.6 96.4 86.3 94.2 86.9C93.5 87.1 92.2 87.4 91.3 87.6C90.4 87.7 89.5 88.0 89.2 88.1C88.9 88.3 88.0 88.5 87.2 88.7C86.3 88.8 85.3 89.1 84.9 89.2C84.5 89.4 83.4 89.6 82.4 89.7C81.5 89.7 80.4 89.9 80.1 90.1C79.7 90.2 79.0 90.4 78.5 90.4C77.3 90.4 77.1 90.6 76.2 92.8C74.7 96.4 74.4 97.1 73.0 99.9C72.2 101.4 71.6 102.8 71.6 102.9C71.6 102.9 71.1 103.9 70.6 105.1C70.0 106.3 69.4 107.7 69.1 108.2C68.7 109.1 68.0 109.9 67.8 109.7ZM29.8 99.5C30.6 99.1 32.3 98.4 34.1 97.8C35.5 97.4 37.5 96.5 38.3 96.1C38.6 95.9 39.2 95.6 39.6 95.4C40.1 95.3 40.6 95.0 40.7 94.9C40.8 94.8 41.3 94.6 41.8 94.4C42.2 94.2 43.4 93.6 44.5 93.0C45.5 92.4 47.7 91.3 49.3 90.5C54.8 87.7 55.9 87.0 57.0 85.9C58.5 84.4 59.8 84.1 60.2 85.2C60.6 86.1 67.7 86.9 70.8 86.3C74.9 85.5 75.2 85.0 78.5 74.3C78.7 73.8 79.0 73.0 79.2 72.5C80.0 70.3 80.3 68.9 79.7 68.9C79.5 68.9 74.1 71.0 73.4 71.4C72.6 71.8 70.1 73.0 70.0 73.0C69.9 73.0 69.1 73.4 68.2 73.9C67.3 74.4 65.4 75.4 63.9 76.2C61.3 77.5 60.3 78.0 57.5 79.7C55.0 81.1 48.8 85.2 44.6 88.2C43.0 89.3 40.7 90.9 39.5 91.8C35.2 94.6 34.5 95.1 33.9 95.5C32.9 96.3 30.4 97.9 29.0 98.6C28.3 99.0 27.7 99.4 27.7 99.5C27.7 99.9 28.9 100.0 29.8 99.5ZM41.4 97.9C41.9 97.7 42.5 97.5 42.8 97.5C43.0 97.5 43.5 97.4 43.9 97.2C44.2 97.0 45.2 96.7 46.0 96.6C46.9 96.5 47.7 96.3 47.9 96.2C48.0 96.1 49.0 95.8 50.0 95.6C51.0 95.4 52.0 95.2 52.2 95.0C52.5 94.9 53.4 94.6 54.2 94.5C55.0 94.3 56.6 93.9 57.7 93.6C58.8 93.3 60.4 92.8 61.3 92.6C62.2 92.4 64.3 91.9 66.1 91.5C68.7 90.8 69.5 90.7 70.9 90.7C72.8 90.7 73.7 90.1 73.7 89.0C73.7 88.3 73.4 88.2 71.2 88.4C69.2 88.6 65.7 88.5 63.9 88.1C61.2 87.4 59.8 87.7 59.8 88.9C59.8 90.3 59.3 90.7 59.0 89.7C58.7 88.9 58.2 88.4 57.6 88.4C57.2 88.4 54.0 89.9 53.4 90.4C53.3 90.4 51.2 91.5 48.6 92.8C46.0 94.1 43.7 95.2 43.4 95.4C43.1 95.5 42.0 96.1 41.0 96.6C40.0 97.1 39.1 97.7 39.1 97.8C39.1 98.3 40.2 98.4 41.4 97.9ZM142.2 97.7C143.0 97.7 142.2 97.2 140.9 96.9C138.6 96.2 133.2 93.7 129.6 91.5C126.9 90.0 125.9 89.2 120.7 84.8C118.6 82.9 112.2 75.6 110.9 73.5C110.1 72.3 105.8 67.6 105.7 67.8C105.5 67.9 108.8 72.2 110.3 73.9C111.2 74.8 112.2 76.1 112.6 76.8C114.6 79.9 120.3 86.4 123.0 88.5C128.1 92.6 133.1 95.4 137.4 96.8C139.7 97.5 141.4 97.9 141.7 97.8C141.9 97.8 142.1 97.7 142.2 97.7ZM129.7 76.4C130.2 76.2 131.2 75.9 131.8 75.7C132.5 75.6 134.0 75.1 135.1 74.7C136.2 74.3 137.6 73.8 138.2 73.6C140.3 72.9 143.9 71.2 148.8 68.6C157.2 64.1 165.2 57.2 171.2 49.2C172.5 47.4 172.8 46.9 172.3 46.7C172.2 46.7 171.6 46.5 171.1 46.2C168.6 45.0 168.1 44.9 167.5 45.4C167.0 45.8 166.9 45.8 166.4 45.6C165.5 45.3 165.3 45.4 163.6 47.4C159.8 51.9 156.5 55.7 154.9 57.5C154.2 58.2 153.7 58.9 153.7 59.0C153.7 59.5 152.8 61.0 152.4 61.3C151.7 61.8 151.0 61.7 150.1 60.8C149.6 60.4 148.6 59.8 147.8 59.4C147.0 59.1 145.8 58.4 145.1 58.0C143.7 57.3 143.6 57.3 141.4 57.8C140.4 58.0 140.2 58.2 138.6 59.6C137.0 61.1 133.1 64.5 131.7 65.5C131.4 65.8 130.3 66.7 129.3 67.5C128.3 68.2 126.9 69.4 126.3 70.0C125.1 71.0 124.5 71.4 123.6 71.6C123.0 71.8 123.4 72.5 125.9 75.4C127.4 77.3 127.7 77.3 129.7 76.4Z"/></svg>
+          <img src="revande-logo-gold.png" alt="Revande Logo">
+        </div>
+        <p class="word">REVANDE</p>
+        <span class="pill __STATUS_CLASS__" id="pill">__STATUS_BADGE__</span>
+        <h1 id="h1" tabindex="-1">Activate Full Revande Software</h1>
+        <p class="lede">Connect a free Firecrawl key and your AI agent can scan Airbnb links, compare nearby competitors, test what-if fixes, and audit your whole portfolio.</p>
+        <button class="btn" id="start" type="button">Continue <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </section>
+
+      <!-- STEP 2 -->
+      <style>
+        #s2 label.name{display:block;font:400 clamp(25px,5vw,29px)/1.2 var(--serif);letter-spacing:-.008em;margin-bottom:6px}
+        #s2 .get{font-size:15px;margin-bottom:22px}
+        .field{display:flex;align-items:center;background:var(--obsidian);border:1px solid rgba(244,241,234,.2);border-radius:2px;transition:border-color .18s}
+        .field:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+        .field input{flex:1;height:54px;padding:0 16px;border:0;background:none;font:16px var(--mono);letter-spacing:.02em;outline:none}
+        .field input::placeholder{color:#7d7d87}
+        .field button{height:44px;padding:0 16px;margin-right:4px;border:0;background:none;color:var(--gold);font-size:14px}
+        .field button:hover{color:var(--champagne)}
+        #s2 .error{margin-top:10px}
+        #detected{margin-top:12px;font-size:14px;color:var(--champagne)}
+        #detected p{margin:0}
+        .check{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:20px 0 26px;font-size:15px;line-height:1.45;color:var(--ivory);cursor:pointer}
+        .check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:1px 0 0;border:1px solid rgba(244,241,234,.35);border-radius:2px;background:var(--obsidian);cursor:pointer}
+        .check input:checked{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2309090B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/16px no-repeat}
+        .check span span{color:var(--zinc);white-space:nowrap}
+        .btn[aria-disabled=true] svg{display:none}
+        .acts{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
+        .privacy{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:13.5px;line-height:1.6;color:var(--zinc)}
+        code{font-family:var(--mono);font-size:.94em;color:var(--champagne);overflow-wrap:anywhere}
+        @media(max-width:460px){.acts{flex-direction:column}.acts .btn{width:100%}}
+      </style>
+      <form class="step" id="s2" novalidate hidden>
+        <label class="name" for="apiKey">Enter your Firecrawl API key</label>
+        <p class="get"><a href="https://www.firecrawl.dev/app/api-keys" target="_blank" rel="noopener noreferrer">Get a free Firecrawl key (1,000 free credits a month) →</a></p>
+        <div class="field">
+          <input id="apiKey" type="password" placeholder="fc-..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" aria-describedby="keyError">
+          <button type="button" id="reveal" aria-controls="apiKey" aria-label="Show key">Show</button>
+        </div>
+        <p class="error" id="keyError" role="alert" hidden></p>
+        <div id="detected">__DETECTED_LINE__</div>
+        <label class="check"><input id="verifyLive" type="checkbox" checked><span>Verify key &amp; check credit balance before saving <span>(0 credits used)</span></span></label>
+        <div class="acts">
+          <button class="btn" id="submit" type="submit"><span id="submitText">Verify &amp; Activate</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+          <button class="quiet back" id="back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5"/></svg> Back</button>
+        </div>
+        <p class="privacy">Saved strictly on this computer at <code id="keyPath">__KEY_PATH_DISPLAY__</code> (mode 0600, readable only by you). Never sent to Revande servers, never pasted in chat.</p>
+      </form>
+
+      <!-- STEP 3 -->
+      <style>
+        .won{display:grid;grid-template-columns:52px 1fr;gap:4px 18px;align-items:center}
+        .seal{width:52px;height:52px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+        .seal .ring{stroke:var(--gold);stroke-width:1.25;stroke-dasharray:151;animation:draw .9s .1s cubic-bezier(.3,.7,.2,1) backwards}
+        .seal .tick{stroke:var(--emerald);stroke-width:2.6;stroke-dasharray:30;animation:draw2 .4s .75s ease-out backwards}
+        .seal.unverified .tick{stroke:var(--gold)}
+        @keyframes draw{from{stroke-dashoffset:151}}
+        @keyframes draw2{from{stroke-dashoffset:30}}
+        .won p{font-size:15px;color:var(--zinc)}
+        .won .ok{color:var(--emerald)}
+        .saved{margin-top:16px;padding-bottom:24px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--zinc)}
+        .saved b{font:500 15px var(--mono);color:var(--champagne);letter-spacing:.02em}
+        fieldset{margin-top:24px}
+        legend{padding:0;margin-bottom:12px;font:400 20px/1.3 var(--serif)}
+        .agents{display:flex;flex-wrap:wrap;border:1px solid rgba(244,241,234,.16);border-radius:2px;background:var(--obsidian)}
+        .agents label{flex:1 1 auto;min-width:max-content;position:relative;cursor:pointer}
+        .agents input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+        .agents span{display:grid;place-items:center;height:44px;padding:0 10px;font-size:14px;white-space:nowrap;color:var(--zinc);transition:color .15s}
+        .agents label:hover span{color:var(--ivory)}
+        .agents input:checked+span{color:var(--champagne);background:rgba(201,169,110,.13);box-shadow:inset 0 0 0 1px var(--gold)}
+        .agents input:focus-visible+span{outline:2px solid var(--champagne);outline-offset:2px}
+        .how{margin:14px 0 10px;font-size:15px;color:var(--ivory)}
+        .snip{border:1px solid rgba(244,241,234,.12);border-radius:2px;background:var(--obsidian)}
+        .snip header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line-soft)}
+        .snip header code{font-size:13px;color:var(--zinc)}
+        .copy{flex:none;height:44px;min-width:84px;padding:0 16px;border:1px solid var(--gold);border-radius:2px;background:var(--gold);color:#09090B;font-size:14px;font-weight:600;transition:background .18s,color .18s}
+        .copy:hover{background:var(--champagne)}
+        .copy.done{background:transparent;color:var(--emerald);border-color:rgba(52,211,153,.4)}
+        pre{margin:0;padding:14px;max-height:230px;overflow:auto;font:13px/1.6 var(--mono);color:var(--ivory);white-space:pre-wrap;overflow-wrap:anywhere}
+        .merge{margin-top:10px;font-size:13.5px;color:var(--zinc)}
+        .link{border:0;background:none;padding:8px 0;min-height:44px;color:var(--gold);font-size:14px;text-decoration:underline;text-decoration-color:rgba(201,169,110,.4);text-underline-offset:4px}
+        .link:hover{color:var(--champagne)}
+        #ask{margin-top:24px}
+        #ask .q{margin-bottom:10px;font:400 20px/1.3 var(--serif)}
+        #ask .row{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;border:1px solid rgba(244,241,234,.12);border-radius:2px;background:var(--obsidian)}
+        #ask .row p{flex:1;font-size:15px;line-height:1.45;overflow-wrap:anywhere;padding:6px 0}
+        .end{margin-top:18px;text-align:center}
+        #closed{text-align:center;padding-block:72px}
+        #closed p{margin-top:10px;color:var(--zinc)}
+        @media(max-width:460px){.agents label{flex-basis:33%}}
+      </style>
+      <section class="step" id="s3" aria-labelledby="h3" hidden>
+        <div class="won">
+          <svg class="seal" id="seal" viewBox="0 0 52 52" aria-hidden="true"><circle class="ring" cx="26" cy="26" r="24" transform="rotate(-90 26 26)"/><path class="tick" d="M17 27l6.5 6.5L36 19.5"/></svg>
+          <div><h2 id="h3" tabindex="-1">Revande is activated</h2><p id="message"></p></div>
+        </div>
+        <p class="saved"><b id="masked"></b> saved at <code id="savedPath"></code> (mode 0600)</p>
+
+        <fieldset>
+          <legend>Pick your AI agent</legend>
+          <div class="agents" id="agents"></div>
+        </fieldset>
+        <p class="how" id="how"></p>
+        <div class="snip">
+          <header><code id="where"></code><button class="copy" id="copySetup" type="button">Copy</button></header>
+          <pre id="snippet" tabindex="0" aria-label="Setup for the selected agent"></pre>
+        </div>
+        <p class="merge" id="merge"></p>
+        <button class="link" id="already" type="button">I’ve already added it</button>
+
+        <div id="ask" hidden>
+          <p class="q" id="askTitle" tabindex="-1"></p>
+          <div class="row"><p id="prompt">Audit my Airbnb listing: https://www.airbnb.com/rooms/...</p><button class="copy" id="copyPrompt" type="button">Copy</button></div>
+          <p class="merge">Swap in your own listing link before you send it.</p>
+        </div>
+
+        <p class="error" id="closeError" role="alert" hidden></p>
+        <div class="end"><button class="quiet" id="done" type="button">Done · Close Activator</button></div>
+      </section>
+
+      <section class="step" id="closed" hidden>
+        <h2 id="h4" tabindex="-1">All set</h2>
+        <p>The activator is closed. You can close this tab.</p>
+      </section>
+    </div>
+  </main>
+
+  <p class="preview" id="preview" hidden>Preview: keys typed here are not sent or saved. <button class="link" id="sample" type="button" style="min-height:0;padding:0" hidden>Use a sample key</button></p>
+  <footer><p>Revande NIS is Revande’s independent open-source diagnostic check, not Airbnb’s internal ranking algorithm.</p></footer>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<!-- Server drop-in: MCP config. Read as text, so raw or HTML-escaped JSON both work. -->
+<pre id="mcpSource" hidden>__MCP_JSON_SNIPPET__</pre>
+
+<script>
+{
+"use strict";
+const $ = id => document.getElementById(id);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- Server values ----------
+   The server replaces each placeholder with its value. The CSRF one must become a quoted
+   JSON string (json.dumps). Left as is, it is an unknown name, so the page is a preview:
+   nothing is ever sent, and no failure on a real server can look like a success. */
+let csrf = "";
+try { csrf = __CSRF_TOKEN_JSON__; } catch (_) {}
+const PREVIEW = !csrf;
+const raw = s => /^__[A-Z_]+__$/.test(s.trim());       // a placeholder nobody replaced
+const fill = (id, sample) => { const e = $(id); if (raw(e.textContent)) e.textContent = sample; };
+
+fill("pill", "Not activated yet");
+fill("keyPath", "~/.config/revande-nis/firecrawl.key");
+fill("detected", "");
+fill("mcpSource", JSON.stringify({ mcpServers: { "revande-nis": { command: "python3", args: ["-m", "revande_nis.mcp_server"] } } }));
+$("detected").hidden = !$("detected").textContent.trim();
+$("preview").hidden = !PREVIEW;
+
+{ // Official logo when it loads, traced mark until then
+  const img = $("mark").querySelector("img");
+  const check = () => $("mark").classList.toggle("official", img.naturalWidth > 0);
+  img.addEventListener("load", check); img.addEventListener("error", check);
+  if (img.complete) check();
+}
+
+/* ---------- The string: progress line, loading state and success, all one object ---------- */
+const string = (() => {
+  const svg = $("string"), y0 = 18;
+  let w = 0, lit = 0, target = 1 / 3, amp = 0, hum = 0, humTo = 0, t = 0, last = 0, on = false;
+  const draw = () => {
+    let d = "", N = 72, fy = y0;
+    const at = u => y0
+      + amp * (Math.sin(Math.PI * u) * Math.cos(26 * t) + .35 * Math.sin(3 * Math.PI * u) * Math.cos(71 * t))
+      + hum * Math.sin(7 * Math.PI * u) * Math.cos(34 * t);
+    for (let i = 0; i <= N; i++) d += (i ? "L" : "M") + (w * i / N).toFixed(1) + " " + at(i / N).toFixed(2);
+    $("track").setAttribute("d", d); $("gold").setAttribute("d", d);
+    $("litRect").setAttribute("width", w * lit);
+    fy = at(lit);
+    $("finger").setAttribute("cx", w * lit); $("finger").setAttribute("cy", fy);
+    $("finger").style.opacity = lit > .995 ? 0 : 1;
+  };
+  const tick = now => {
+    const dt = Math.max(0, Math.min(.04, (now - last) / 1000)); last = now; t += dt;
+    lit += (target - lit) * Math.min(1, dt * 5);
+    amp *= Math.exp(-2.6 * dt);
+    hum += (humTo - hum) * Math.min(1, dt * 6);
+    if (Math.abs(target - lit) < .0005) lit = target;
+    if (lit === target && amp < .04 && hum < .04 && !humTo) { amp = hum = 0; on = false; draw(); return; }
+    draw(); requestAnimationFrame(tick);
+  };
+  const run = () => {
+    if (REDUCED.matches) { lit = target; amp = hum = 0; draw(); return; }
+    if (!on) { on = true; last = performance.now(); requestAnimationFrame(tick); }
+  };
+  new ResizeObserver(() => { w = svg.clientWidth; draw(); }).observe(svg);
+  return {
+    to(step, force) { target = step / 3; amp = force; t = 0; run(); },
+    hum(v) { humTo = v ? 2.4 : 0; run(); }
+  };
+})();
+string.to(1, 0);
+
+/* ---------- One card at a time ---------- */
+const STEPS = ["s1", "s2", "s3", "closed"];
+let current = "s1", moving = false;
+async function show(id) {
+  if (moving || id === current) return;
+  moving = true;
+  const card = $("card"), from = $(current), to = $(id), n = STEPS.indexOf(id) + 1;
+  const calm = REDUCED.matches || !card.animate;
+  const h0 = card.offsetHeight;
+  if (n <= 3) string.to(n, n === 3 ? 9 : 5);
+  if (!calm) await from.animate({ opacity: [1, 0] }, { duration: 130, fill: "forwards" }).finished.catch(() => {});
+  from.hidden = true; to.hidden = false; current = id;
+  from.getAnimations && from.getAnimations().forEach(a => a.cancel());
+  $("count").textContent = n <= 3 ? "Step " + n + " of 3" : "Finished";
+  $("sample").hidden = id !== "s2";
+  scrollTo(0, 0);
+  if (!calm) {
+    card.style.overflow = "hidden";
+    to.animate({ opacity: [0, 1] }, { duration: 320, delay: 90, fill: "backwards" });
+    card.animate({ height: [h0 + "px", card.offsetHeight + "px"] }, { duration: 340, easing: "cubic-bezier(.3,.7,.2,1)" })
+      .finished.catch(() => {}).then(() => { card.style.overflow = ""; });
+  }
+  ({ s1: $("start"), s2: $("apiKey"), s3: $("h3"), closed: $("h4") })[id].focus({ preventScroll: true });
+  moving = false;
+}
+$("start").addEventListener("click", () => show("s2"));
+$("back").addEventListener("click", () => { if (!busy) show("s1"); });
+
+/* ---------- Step 2: the key ---------- */
+let busy = false;
+const key = $("apiKey");
+const fail = msg => {
+  $("keyError").textContent = msg; $("keyError").hidden = !msg;
+  key.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (msg) key.focus();
+};
+const idleLabel = () => { $("submitText").textContent = $("verifyLive").checked ? "Verify & Activate" : "Save & Activate"; };
+const mask = on => {
+  key.type = on ? "password" : "text";
+  $("reveal").textContent = on ? "Show" : "Hide";
+  $("reveal").setAttribute("aria-label", on ? "Show key" : "Hide key");
+};
+$("reveal").addEventListener("click", () => { mask(key.type === "text"); key.focus(); });
+$("verifyLive").addEventListener("change", idleLabel);
+key.addEventListener("input", () => fail(""));
+$("sample").addEventListener("click", () => { key.value = "fc-sample0000000000000000004f2a"; fail(""); key.focus(); });
+
+function setBusy(on) {
+  busy = on; string.hum(on);
+  key.readOnly = on; $("verifyLive").disabled = on;
+  $("submit").setAttribute("aria-disabled", on);
+  if (on) $("submitText").textContent = $("verifyLive").checked ? "Checking with Firecrawl…" : "Saving…";
+  else idleLabel();
+}
+
+const post = (url, body, signal) => fetch(url, {
+  method: "POST", credentials: "same-origin", cache: "no-store", signal,
+  headers: { "Content-Type": "application/json", "X-Revande-CSRF": csrf },
+  body: JSON.stringify(body)
+});
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const say = v => typeof v === "string" ? v : v && typeof v.message === "string" ? v.message : "";
+
+async function activate(api_key, verify_live) {
+  if (PREVIEW) {
+    await wait(1500);
+    if (/bad/.test(api_key)) throw Error("Firecrawl didn’t accept this key. Copy it again from your Firecrawl dashboard.");
+    return {
+      masked_key: "fc-••••" + api_key.slice(-4), saved_path: $("keyPath").textContent,
+      verification_message: verify_live ? "Sample result: key verified, 1,000 credits available." : ""
+    };
+  }
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try {
+    let res, data = {};
+    try { res = await post("/api/activate", { api_key, verify_live }, stop.signal); }
+    catch (e) {
+      throw Error(e.name === "AbortError"
+        ? "This is taking too long. Check your internet connection, then try again."
+        : "The activator has stopped running. Run “revande-nis activate” again and use the new page it opens.");
+    }
+    try { data = await res.json() || {}; } catch (_) {
+      if (res.ok) throw Error("The activator sent an answer this page can’t read. Run “revande-nis activate” again.");
+    }
+    if (!res.ok || data.ok === false || data.success === false)
+      throw Error(say(data.error) || say(data.message) || say(data.detail) || say(data.verification_message)
+        || (res.status === 403 ? "This page has expired. Run “revande-nis activate” again and use the new page it opens."
+                               : "The key wasn’t saved. Check it and try again."));
+    return data;
+  } finally { clearTimeout(timer); }
+}
+
+$("s2").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy || moving) return;
+  const value = key.value.trim(), verify = $("verifyLive").checked;
+  if (!value) return fail("Paste your Firecrawl key here first.");
+  if (!/^fc-\S{4,}$/.test(value)) return fail("That isn’t a full Firecrawl key. It starts with fc- and has no spaces.");
+  fail(""); mask(true); setBusy(true);
+  try {
+    const data = await activate(value, verify);
+    key.value = "";
+    $("masked").textContent = data.masked_key || "Your key";
+    $("savedPath").textContent = data.saved_path || $("keyPath").textContent;
+    $("message").textContent = data.verification_message || (verify ? "Your key is saved." : "Key saved without checking it.");
+    $("message").classList.toggle("ok", verify);
+    $("seal").classList.toggle("unverified", !verify);
+    setBusy(false);
+    await show("s3");
+  } catch (err) { setBusy(false); fail(err.message); }
+});
+
+/* ---------- Step 3: one agent, one thing to copy ---------- */
+const source = $("mcpSource").textContent.trim();
+let server = null, name = "revande-nis", json = source;
+try {
+  const o = JSON.parse(source);
+  let map = o.mcpServers || o;
+  if (map.command) map = { [name]: map };
+  name = Object.keys(map)[0] || name; server = map[name];
+  json = JSON.stringify({ mcpServers: map }, null, 2)
+    .replace(/\[\n[^\[\]{}]*\n\s*\]/g, a => a.replace(/\n\s*/g, " ").replace("[ ", "[").replace(/ \]$/, "]")); // short lists on one line
+} catch (_) {}
+// Quote for the shell the host will paste into: Windows paths get double quotes, others single
+const win = /[A-Za-z]:\\/.test(source.replace(/\\\\/g, "\\"));
+const q = s => /^[\w@%+=:,./-]+$/.test(s) ? s : win ? '"' + s.replace(/"/g, '\\"') + '"' : "'" + s.replace(/'/g, "'\\''") + "'";
+const cli = make => server && typeof server.command === "string"
+  ? make(Object.entries(server.env || {}).map(([k, v]) => "--env " + q(k + "=" + v) + " ").join(""),
+         [server.command, ...(server.args || [])].map(a => q(String(a))).join(" "))
+  : null;
+
+const AGENTS = [
+  { id: "desktop", label: "Claude Desktop", where: "claude_desktop_config.json", how: "Open Settings, Developer, Edit Config. Paste this in, save, then quit and reopen Claude." },
+  { id: "code", label: "Claude Code", cmd: cli((env, run) => `claude mcp add ${env}--scope user ${q(name)} -- ${run}`) },
+  { id: "cursor", label: "Cursor", where: "~/.cursor/mcp.json", how: "Paste this into Cursor’s MCP file, save, then restart Cursor." },
+  { id: "codex", label: "Codex", cmd: cli((env, run) => `codex mcp add ${q(name)} ${env}-- ${run}`) },
+  { id: "antigravity", label: "Antigravity", where: "~/.gemini/config/mcp_config.json", how: "Paste this into Antigravity’s MCP file, save, then restart Antigravity." }
+];
+$("agents").innerHTML = AGENTS.map((a, i) => `<label><input type="radio" name="agent" id="agent-${a.id}" value="${i}"${i ? "" : " checked"}><span>${a.label}</span></label>`).join("");
+let agent;
+function pick(i) {
+  agent = AGENTS[i];
+  const byCommand = !!agent.cmd;
+  $("how").textContent = byCommand ? "Paste this into your terminal once and press Enter."
+    : agent.how || "Add this MCP server to " + agent.label + ".";
+  $("where").textContent = byCommand ? "Terminal" : agent.where || "MCP config";
+  $("snippet").textContent = agent.cmd || json;
+  $("snippet").scrollTop = 0;
+  $("merge").hidden = byCommand;
+  $("merge").textContent = "File already lists other servers? Add only the “" + name + "” part next to them.";
+  $("ask").hidden = true; $("already").hidden = false;
+  resetCopy($("copySetup")); resetCopy($("copyPrompt"));
+}
+$("agents").addEventListener("change", e => pick(+e.target.value));
+
+function resetCopy(b) { b.classList.remove("done"); b.textContent = "Copy"; }
+async function copy(btn, from) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(from.textContent); ok = true; }
+  catch (_) {
+    getSelection().selectAllChildren(from);
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    if (ok) getSelection().removeAllRanges();
+  }
+  btn.classList.toggle("done", ok);
+  btn.textContent = ok ? "Copied" : "Press Ctrl/⌘ C";
+  $("live").textContent = ok ? "Copied" : "Text selected. Press Control or Command C to copy.";
+}
+function ask() {
+  if (!$("ask").hidden) return;
+  $("askTitle").textContent = "Then ask " + agent.label;
+  $("already").hidden = true; $("ask").hidden = false;
+  if (!REDUCED.matches && $("ask").animate) $("ask").animate({ opacity: [0, 1] }, { duration: 320 });
+  $("ask").scrollIntoView({ block: "nearest", behavior: REDUCED.matches ? "auto" : "smooth" });
+}
+$("copySetup").addEventListener("click", async () => { await copy($("copySetup"), $("snippet")); ask(); });
+$("already").addEventListener("click", () => { ask(); $("copyPrompt").focus({ preventScroll: true }); });
+$("copyPrompt").addEventListener("click", () => copy($("copyPrompt"), $("prompt")));
+pick(0);
+
+$("done").addEventListener("click", async () => {
+  $("closeError").hidden = true;
+  if (!PREVIEW) {
+    try {
+      const res = await post("/api/shutdown", {});
+      if (!res.ok) {
+        $("closeError").textContent = "The activator is still running. Press Ctrl+C in the window where you started it.";
+        $("closeError").hidden = false; return;
+      }
+    } catch (_) { /* The server can stop before it answers. Either way, it is gone. */ }
+  }
+  show("closed");
+});
+}
+</script>
+</body>
+</html>
